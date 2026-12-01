@@ -903,7 +903,12 @@ const CONFLICT_GROUPS = [
   ["秋男", "夏男", "春男"],
   ["サヨナラ男(安打)", "サヨナラ男(本壘打)"],
   ["対ストレート〇", "対変化球〇"],
-  ["満塁男(本壘打)", "満塁男(安打)"]
+  ["満塁男(本壘打)", "満塁男(安打)"],
+  ["強振多用", "ミート多用"],
+  ["速球中心", "変化球中心"],
+  ["慎重打法", "積極打法"],
+  ["積極盗塁", "慎重盗塁"],
+  ["チームプレイ〇", "チームプレイ×"]
 ];
 
 const MATCH_CONDITIONS = {
@@ -1305,19 +1310,19 @@ const NORMAL_DATA = {
   },
   other: {
     "事件・比賽其他特能 / イベント・試合その他特能": [
-      { id: "国際大会〇", blue: "国際大会〇", gold: null },
-      { id: "人気者", blue: "人気者", gold: null },
-      { id: "速球中心", blue: "速球中心", gold: null },
-      { id: "変化球中心", blue: "変化球中心", gold: null },
       { id: "強振多用", blue: "強振多用", gold: null },
       { id: "ミート多用", blue: "ミート多用", gold: null },
+      { id: "速球中心", blue: "速球中心", gold: null },
+      { id: "変化球中心", blue: "変化球中心", gold: null },
       { id: "慎重打法", blue: "慎重打法", gold: null },
-      { id: "慎重盗塁", blue: "慎重盗塁", gold: null },
       { id: "積極打法", blue: "積極打法", gold: null },
       { id: "積極盗塁", blue: "積極盗塁", gold: null },
-      { id: "選球眼", blue: "選球眼", gold: null },
+      { id: "慎重盗塁", blue: "慎重盗塁", gold: null },
       { id: "チームプレイ〇", blue: "チームプレイ〇", gold: null },
-      { id: "チームプレイ×", blue: "チームプレイ×", gold: null }
+      { id: "チームプレイ×", blue: "チームプレイ×", gold: null },
+      { id: "国際大会〇", blue: "国際大会〇", gold: null },
+      { id: "人気者", blue: "人気者", gold: null },
+      { id: "選球眼", blue: "選球眼", gold: null }
     ]
   }
 };
