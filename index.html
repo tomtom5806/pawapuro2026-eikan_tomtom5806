@@ -633,6 +633,73 @@
     border-color: #ffffff;
     color: #064e3b;
   }
+  /* 可折疊使用說明 */
+  .guide-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .guide-summary {
+    padding: 11px 18px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #93c5fd;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s;
+  }
+  .guide-summary::-webkit-details-marker { display: none; }
+  .guide-summary:hover { background: rgba(59, 130, 246, 0.12); }
+  .guide-arrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+  }
+  .guide-box[open] .guide-arrow { transform: rotate(90deg); }
+  .guide-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+    padding: 14px 18px 16px 18px;
+    border-top: 1px dashed var(--border);
+    background: var(--panel-2);
+  }
+  .guide-col {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+  .guide-col-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #334155;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: #f1f5f9;
+    line-height: 1.55;
+  }
+  .guide-list li { margin-bottom: 5px; }
+  .guide-list.jp-list {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 0.82rem;
+  }
+
 </style>
 </head>
 <body>
@@ -680,6 +747,39 @@
       <button class="btn-reset" onclick="resetAll()">一鍵重置 ／ リセット</button>
     </div>
   </header>
+  <details class="guide-box">
+    <summary class="guide-summary">
+      <span class="guide-arrow">▶</span>
+      <span>📖 使用說明 ／ 使い方ガイド（點擊展開・收合 ／ クリックで開閉）</span>
+    </summary>
+    <div class="guide-content">
+      <div class="guide-col">
+        <div class="guide-col-title">上方：全特能一圖流 ／ 上段：全特能一覧</div>
+        <ul class="guide-list">
+          <li>學到藍特按藍特，學到金特按金特。</li>
+          <li>之後打算靠事件或用書學、不想在特訓／合宿不小心學到的按「預定」。</li>
+          <li>有互斥相衝的特能會自動亮紅色提醒。</li>
+        </ul>
+        <ul class="guide-list jp-list">
+          <li>青特を覚えたら青特、金特なら金特をタップ。</li>
+          <li>後で本やイベントで覚える予定で、特訓や合宿で誤って取りたくない特能は「予定」をタップ。</li>
+          <li>競合する特能は自動で赤くなります。</li>
+        </ul>
+      </div>
+      <div class="guide-col">
+        <div class="guide-col-title">下方：合宿訓練牌 ／ 下段：合宿練習カード</div>
+        <ul class="guide-list">
+          <li>合宿學到了直接點牌裡的特能，上面一圖流會跟著亮。</li>
+          <li>可能會想帶進合宿的牌按「備選」，整張牌都學完按「已完成」。</li>
+        </ul>
+        <ul class="guide-list jp-list">
+          <li>合宿で覚えたらカードの特能を直接タップすると上の一覧も連動して光ります。</li>
+          <li>合宿に持ち込みたいカードは「候補」、全部覚えきったら「完了」をタップ。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
 
   <div class="section-box">
     <div class="tabs">
