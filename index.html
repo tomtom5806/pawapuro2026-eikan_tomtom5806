@@ -513,10 +513,36 @@
     border: 2px solid var(--cand-border);
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
   }
-  .camp-card.is-completed {
-    background: var(--done-bg);
-    border: 2px solid var(--done-border);
-    box-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
+  /* 學滿（含相衝鎖死）：自動變暗淡化，不干擾視線 */
+  /* 學滿（含相衝鎖死）：內凹＋虛線＋灰階低飽和度＋左上角完成印章 */
+  .camp-card.is-all-done {
+    position: relative;
+    background: #0b111e;
+    border: 1.5px dashed #475569;
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.75);
+    filter: grayscale(65%);
+    opacity: 0.78;
+    margin-top: 6px;
+  }
+  .camp-card.is-all-done::after {
+    content: "✓ 已學滿 / 完了";
+    position: absolute;
+    top: -11px;
+    left: 12px;
+    background: #064e3b;
+    border: 1px solid #34d399;
+    color: #a7f3d0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+  /* 手動排除：亮醒目琥珀橘框，提醒實際上還有未習得特能 */
+  .camp-card.is-excluded {
+    background: #451a03;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
   }
 
   .camp-card-header {
@@ -624,14 +650,14 @@
     border-color: #ffffff;
     color: #0f172a;
   }
-  .camp-action-btn.done-btn {
-    border-color: #059669;
-    color: #6ee7b7;
+  .camp-action-btn.excl-btn {
+    border-color: #b45309;
+    color: #fcd34d;
   }
-  .camp-action-btn.done-btn.active {
-    background: #34d399;
+  .camp-action-btn.excl-btn.active {
+    background: #f59e0b;
     border-color: #ffffff;
-    color: #064e3b;
+    color: #111827;
   }
   /* 可折疊使用說明 */
   .guide-box {
@@ -808,31 +834,49 @@
   <details class="guide-box">
     <summary class="guide-summary">
       <span class="guide-arrow">▶</span>
-      <span>📖 使用說明 ／ 使い方ガイド（點擊展開・收合 ／ クリックで開閉）</span>
+      <span>📖 使用說明 ／ 使い方ガイド（點我展開・收起 ／ クリックで開閉）</span>
     </summary>
     <div class="guide-content">
+      <!-- 1. 上方：全特能一圖流 -->
       <div class="guide-col">
         <div class="guide-col-title">上方：全特能一圖流 ／ 上段：全特能一覧</div>
         <ul class="guide-list">
-          <li>學到藍特按藍特，學到金特按金特。</li>
+          <li>學到藍特按藍特，學到金特按金特（階梯特能點到 A 也算達成）。</li>
           <li>之後打算靠事件或用書學、不想在特訓／合宿不小心學到的按「預定」。</li>
-          <li>有互斥相衝的特能會自動亮紅色提醒。</li>
+          <li>有互斥相衝的特能會自動亮紅色提醒，避免重複學被覆蓋。</li>
+          <li>有比賽中取得條件的特能，條件都直接寫在卡片下面方便對照。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>青特を覚えたら青特、金特なら金特をタップ。</li>
+          <li>青特を覚えたら青特、金特なら金特をタップ（段階式はA到達でも達成）。</li>
           <li>後で本やイベントで覚える予定で、特訓や合宿で誤って取りたくない特能は「予定」をタップ。</li>
-          <li>競合する特能は自動で赤くなります。</li>
+          <li>競合する特能は自動で赤くなり、上書き事故を防ぎます。</li>
+          <li>試合中の取得条件がある特能は、カードの下部に条件を記載しています。</li>
         </ul>
       </div>
+
+      <!-- 2. 中間：合宿訓練牌 -->
       <div class="guide-col">
-        <div class="guide-col-title">下方：合宿訓練牌 ／ 下段：合宿練習カード</div>
+        <div class="guide-col-title">中間：合宿訓練牌 ／ 中段：合宿カード</div>
         <ul class="guide-list">
           <li>合宿學到了直接點牌裡的特能，上面一圖流會跟著亮。</li>
-          <li>可能會想帶進合宿的牌按「備選」，整張牌都學完按「已完成」。</li>
+          <li>每張牌右上角會自動算總共有幾個沒學到的特能（紅色相衝跟紫色預定也會算進去）。</li>
+          <li>可能會想帶進合宿的牌按「備選」（亮藍框），因規劃不想帶但還有未學的按「排除」（亮橘框）；整張牌都學滿（含相衝無法學）會自動變成虛線灰階並蓋上「已學滿」印章。</li>
         </ul>
         <ul class="guide-list jp-list">
           <li>合宿で覚えたらカードの特能を直接タップすると上の一覧も連動して光ります。</li>
-          <li>合宿に持ち込みたいカードは「候補」、全部覚えきったら「完了」をタップ。</li>
+          <li>カード右上に未習得の特能総数を自動カウント（競合の赤・予定の紫も未習得として集計）。</li>
+          <li>合宿に持ち込みたいカードは「候補」（青枠）、未習得が残っているが持ち込まないカードは「除外」（橙枠）をタップ。全特能が習得済（競合含む）になると自動で破線・グレー表示になり「完了」スタンプが付きます。</li>
+        </ul>
+      </div>
+
+      <!-- 3. 下方：特殊事件一圖流 -->
+      <div class="guide-col">
+        <div class="guide-col-title">下方：特殊事件一圖流 ／ 下段：特殊イベント</div>
+        <ul class="guide-list">
+          <li>點開就能查「藍格記者採訪」、「白格優勝旗」跟「白格河川敷跑步」的觸發條件跟能力門檻。</li>
+        </ul>
+        <ul class="guide-list jp-list">
+          <li>開くと「青マス取材」「白マス優勝旗」「白マス河川敷」の発生条件や能力条件を確認できます。</li>
         </ul>
       </div>
     </div>
@@ -1882,7 +1926,23 @@ function isCampSkillUnacquired(raw) {
     }
   }
 }
-
+// 判斷合宿牌中的單一特能是否「已達標（已習得 OR 因相衝無法學習）」
+function isCampSkillResolved(raw) {
+  const parsed = parseCampSkill(raw);
+  if (parsed.isTiered) {
+    const id = parsed.baseId;
+    if (state.acquired[id] === "gold") return true;
+    if ((state.grades[id] ?? 0) >= 6) return true;
+    return hasConflict(id);
+  } else {
+    const mapped = findNormalIdByCampName(raw);
+    if (mapped.isGoldCard) {
+      return state.acquired[mapped.id] === "gold";
+    } else {
+      return isAcquiredAny(mapped.id) || hasConflict(mapped.id);
+    }
+  }
+}
 function handleCampClick(raw) {
   const parsed = parseCampSkill(raw);
   if (parsed.isTiered) {
@@ -1925,23 +1985,21 @@ function renderCamp() {
     html += `<div class="camp-grid">`;
     group.cards.forEach(card => {
       const cStatus = state.campStatus[card.name];
-      let cardCls = "camp-card";
-      if (cStatus === "candidate") cardCls += " is-candidate";
-      else if (cStatus === "completed") cardCls += " is-completed";
+      const allSkills = Object.values(card.stars).flat();
+      const isAllResolved = allSkills.length > 0 && allSkills.every(raw => isCampSkillResolved(raw));
 
-      // 計算各星數尚未習得的特能數量
-      const starOrder = ["2星", "3星", "4星", "5星", "6星"];
-      const unacqBadges = [];
-      starOrder.forEach(sKey => {
-        if (card.stars[sKey]) {
-          const count = card.stars[sKey].filter(raw => isCampSkillUnacquired(raw)).length;
-          if (count > 0) {
-            unacqBadges.push(`<span class="unacq-badge">${sKey}:${count}個</span>`);
-          }
-        }
+      let cardCls = "camp-card";
+      if (isAllResolved) cardCls += " is-all-done";
+      else if (cStatus === "excluded") cardCls += " is-excluded";
+      else if (cStatus === "candidate") cardCls += " is-candidate";
+
+      // 計算整張牌尚未習得的特能總數（紅色相衝與紫色預定未取得亦計入）
+      let unacqTotal = 0;
+      Object.values(card.stars).forEach(skillList => {
+        unacqTotal += skillList.filter(raw => isCampSkillUnacquired(raw)).length;
       });
-      const statsHtml = unacqBadges.length > 0
-        ? unacqBadges.join("")
+      const statsHtml = unacqTotal > 0
+        ? `<span class="unacq-badge">未學 / 未習得: ${unacqTotal}個</span>`
         : `<span class="unacq-badge all-done">全習得 / 完了</span>`;
 
       html += `<div class="${cardCls}">`;
@@ -1994,13 +2052,13 @@ function renderCamp() {
       html += `</div>`;
 
       const candActive = cStatus === "candidate" ? " active" : "";
-      const doneActive = cStatus === "completed" ? " active" : "";
+      const exclActive = cStatus === "excluded" ? " active" : "";
       const safeCardName = card.name.replace(/'/g, "\\'");
 
       html += `
         <div class="camp-card-footer">
           <button class="camp-action-btn cand-btn${candActive}" onclick="toggleCampStatus('${safeCardName}', 'candidate')">備選 / 候補</button>
-          <button class="camp-action-btn done-btn${doneActive}" onclick="toggleCampStatus('${safeCardName}', 'completed')">已完成 / 完了</button>
+          <button class="camp-action-btn excl-btn${exclActive}" onclick="toggleCampStatus('${safeCardName}', 'excluded')">排除 / 除外</button>
         </div>
       `;
 
