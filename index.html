@@ -38,7 +38,7 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  .container { max-width: 1380px; margin: 0 auto; }
+  .container { max-width: 1540px; margin: 0 auto; }
 
   header {
     display: flex;
@@ -489,8 +489,14 @@
   }
   .camp-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 11px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 1180px) {
+    .camp-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .camp-grid { grid-template-columns: 1fr; }
   }
   .camp-card {
     background: var(--panel-2);
