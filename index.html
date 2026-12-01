@@ -624,11 +624,18 @@
 
   .camp-card-footer {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
     margin-top: auto;
-    padding-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed #334155;
+  }
+  .camp-footer-btns {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
   }
   .camp-action-btn {
     font-size: 0.78rem;
@@ -2718,7 +2725,6 @@ function renderCamp() {
             <img class="camp-card-img" src="${imgPath}" alt="${card.name}" onerror="this.style.display='none'" />
             <div class="camp-card-title">${card.name}</div>
           </div>
-          <div class="camp-unacquired-stats">${statsHtml}</div>
         </div>
       `;
 
@@ -2769,8 +2775,11 @@ function renderCamp() {
 
       html += `
         <div class="camp-card-footer">
-          <button class="camp-action-btn cand-btn${candActive}" onclick="toggleCampStatus('${safeCardName}', 'candidate')">備選 / 候補</button>
-          <button class="camp-action-btn excl-btn${exclActive}" onclick="toggleCampStatus('${safeCardName}', 'excluded')">排除 / 除外</button>
+          <div class="camp-unacquired-stats">${statsHtml}</div>
+          <div class="camp-footer-btns">
+            <button class="camp-action-btn cand-btn${candActive}" onclick="toggleCampStatus('${safeCardName}', 'candidate')">備選 / 候補</button>
+            <button class="camp-action-btn excl-btn${exclActive}" onclick="toggleCampStatus('${safeCardName}', 'excluded')">排除 / 除外</button>
+          </div>
         </div>
       `;
 
