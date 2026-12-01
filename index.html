@@ -38,7 +38,7 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  .container { max-width: 1360px; margin: 0 auto; }
+  .container { max-width: 1380px; margin: 0 auto; }
 
   header {
     display: flex;
@@ -130,22 +130,29 @@
     font-weight: 700;
   }
 
+  /* 沉穩暗色版相衝特能一覽樣式 */
   .conflict-ref-box {
     max-width: 440px;
+    background: #0b1120;
+    border-color: #334155;
+  }
+  .conflict-ref-box .ref-box-title {
+    color: #94a3b8;
+    border-bottom-color: #1e293b;
   }
   .conflict-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 6px;
+    gap: 5px 6px;
     max-height: 158px;
     overflow-y: auto;
   }
   .conflict-pair {
-    background: rgba(153, 27, 27, 0.28);
-    border: 1px solid rgba(248, 113, 113, 0.45);
-    color: #fecaca;
+    background: #161e2e;
+    border: 1px solid #334155;
+    color: #cbd5e1;
     border-radius: 5px;
-    padding: 2px 6px;
+    padding: 2px 7px;
     font-size: 0.78rem;
     white-space: nowrap;
   }
@@ -231,6 +238,25 @@
   .tiered-row.is-gold { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-text); }
   .tiered-row.is-reserved { background: var(--purple-bg); border-color: var(--purple-border); color: #fff; }
 
+  .tiered-cond-row {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    padding-top: 6px;
+    margin-top: 2px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+  }
+  .tiered-row.is-gold .tiered-cond-row {
+    border-top-color: rgba(17, 24, 39, 0.25);
+    color: #1f2937;
+  }
+  .tiered-row.is-blue .tiered-cond-row,
+  .tiered-row.is-reserved .tiered-cond-row {
+    border-top-color: rgba(255, 255, 255, 0.3);
+    color: #f8fafc;
+  }
+
   .skill-name-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -240,7 +266,7 @@
     font-weight: 700;
   }
 
-  /* 小標籤獨立配色 */
+  /* 小標籤獨立配色（記者採訪與捕手專用已互換） */
   .tag-badge {
     font-size: 0.74rem;
     font-weight: 700;
@@ -253,9 +279,9 @@
     line-height: 1.3;
   }
   .tag-badge.tag-interview {
-    background: #312e81;
-    border-color: #818cf8;
-    color: #e0e7ff;
+    background: #831843;
+    border-color: #f472b6;
+    color: #fce7f3;
   }
   .tag-badge.tag-flag {
     background: #064e3b;
@@ -268,9 +294,9 @@
     color: #cffafe;
   }
   .tag-badge.tag-catcher {
-    background: #831843;
-    border-color: #f472b6;
-    color: #fce7f3;
+    background: #312e81;
+    border-color: #818cf8;
+    color: #e0e7ff;
   }
   .tag-badge.tag-no-camp {
     background: #7f1d1d;
@@ -347,12 +373,13 @@
   .blue-btn.active { background: #dbeafe; border-color: #ffffff; color: #1e3a8a; }
   .reserve-btn { font-size: 0.78rem; padding: 3px 7px; color: #c4b5fd; border-color: #6d28d9; flex-shrink: 0; }
   .reserve-btn.active { background: #ede9fe; border-color: #ffffff; color: #4c1d95; }
-  /* 普通特能卡片網格 */
+  /* 普通特能卡片網格（align-items: start 維持無條件卡片原高度，有條件卡片向下延伸並保持水平對齊） */
   .star-group { margin-bottom: 14px; }
   .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
     gap: 9px;
+    align-items: start;
   }
   .skill-card {
     background: var(--panel-2);
@@ -361,7 +388,7 @@
     padding: 9px 10px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 8px;
     min-height: 74px;
     transition: all 0.15s;
@@ -396,8 +423,8 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 6px;
-    margin-top: auto;
     width: 100%;
+    min-height: 22px;
   }
   .tags-inline {
     display: flex;
@@ -409,6 +436,44 @@
   .card-bottom .reserve-btn {
     margin-left: auto;
     align-self: flex-end;
+  }
+
+  /* 比賽中取得條件區塊（加在卡片最下方） */
+  .card-cond {
+    font-size: 0.76rem;
+    line-height: 1.42;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+  }
+  .cond-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 2px;
+  }
+  .cond-jp {
+    opacity: 0.86;
+    margin-top: 2px;
+    font-size: 0.73rem;
+  }
+  .skill-card.is-gold .card-cond {
+    border-top-color: rgba(17, 24, 39, 0.25);
+    color: #1f2937;
+  }
+  .skill-card.is-gold .cond-title,
+  .tiered-row.is-gold .cond-title {
+    color: #78350f;
+  }
+  .skill-card.is-blue .card-cond,
+  .skill-card.is-reserved .card-cond {
+    border-top-color: rgba(255, 255, 255, 0.3);
+    color: #f8fafc;
+  }
+  .skill-card.is-blue .cond-title,
+  .skill-card.is-reserved .cond-title,
+  .tiered-row.is-blue .cond-title,
+  .tiered-row.is-reserved .cond-title {
+    color: #fde047;
   }
 
   /* 合宿訓練牌區塊 */
@@ -621,7 +686,7 @@
       <div class="tab-group">
         <button class="tab-btn active" id="tab-pitcher" onclick="switchTab('pitcher')">投手 ／ 投手</button>
         <button class="tab-btn" id="tab-fielder" onclick="switchTab('fielder')">野手 ／ 野手</button>
-        <button class="tab-btn" id="tab-common" onclick="switchTab('common')">共通 ／ 共通</button>
+        <button class="tab-btn" id="tab-other" onclick="switchTab('other')">其他 ／ その他</button>
       </div>
     </div>
     <div id="overview-content"></div>
@@ -741,6 +806,263 @@ const CONFLICT_GROUPS = [
   ["満塁男(本壘打)", "満塁男(安打)"]
 ];
 
+const MATCH_CONDITIONS = {
+  // 投手
+  "荒れ球": {
+    zh: "單場投出 4 個以上觸身球，且奪三振 10 次以上",
+    jp: "1試合に四死球7以上、奪三振10以上"
+  },
+  "存在感(投手)": {
+    zh: "【存在感】先發完全比賽(70%)或無安打無失分(50%)(球速140km/h以上或総変化量8以上) ／ 【威圧感】先發完全比賽(50%)或無安打無失分(30%)(球速145km/h以上或総変化量10以上)",
+    jp: "【存在感】先発完全試合(70%)・ノーヒットノーラン(50%)(球速140km/h以上or総変化量8以上) ／ 【威圧感】先発完全試合(50%)・ノーヒットノーラン(30%)(球速145km/h以上or総変化量10以上)"
+  },
+  "打たれ強さ": {
+    zh: "【+1】被擊出 10 支以上安打，但自責分為 0",
+    jp: "【+1】被安打10以上打たれつつ、自責点0達成"
+  },
+  "重い球": {
+    zh: "連續解決 5 名打者皆為內野滾地球出局(球速140km/h以上)",
+    jp: "5人連続で内野凡退(球速140km/h以上)"
+  },
+  "勝ち運": {
+    zh: "防禦率 5.00 以上成為勝投(機率 50%)",
+    jp: "防御率5.00以上で勝利投手になる(確率は50%)"
+  },
+  "キレ〇": {
+    zh: "奪三振 7 次以上(球速140km/h以上、総変化量5以上)",
+    jp: "奪三振を7個以上取る(球速140km/h以上、変化球の総変化量5以上)"
+  },
+  "クイック": {
+    zh: "【+1】盗塁阻止成功 3 次以上",
+    jp: "【+1】盗塁阻止3回以上成功"
+  },
+  "ゴロピッチャー": {
+    zh: "單場製造 15 個以上滾地球出局",
+    jp: "1試合にゴロアウトを15以上"
+  },
+  "根性〇": {
+    zh: "スタミナ E 以下完投勝",
+    jp: "スタミナE以下で完投勝利"
+  },
+  "尻上がり": {
+    zh: "先發登板至第 9 局以後，且第 6 局以後無失分奪勝(スタミナC以上)",
+    jp: "先発で9回以降まで登板し、6回以降は0失点で勝利(スタミナC以上)"
+  },
+  "ストライク先行": {
+    zh: "面對 15 名以上打者，且四死球為 0(コントロールC以上)",
+    jp: "15人以上対戦し、四死球が0(コントロールC以上)"
+  },
+  "対強打者〇": {
+    zh: "與強豪以上的隊伍對戰，被安打 3 支以下並成為勝投",
+    jp: "強豪以上のチームと対戦し、被安打3以下で勝利投手になる"
+  },
+  "対左打者": {
+    zh: "【+1】與左打者對決 12 次以上，且被左打者擊出 0 安打",
+    jp: "【+1】左打者と12回以上対戦し、左打者を被安打0に抑える"
+  },
+  "対ピンチ": {
+    zh: "【+1】得點圈有人時對決 5 打席以上，且被安打 0",
+    jp: "【+1】ランナーを得点圏において5打席以上対戦し、被安打0"
+  },
+  "打球反応〇": {
+    zh: "處理 5 次以上投手前滾地球",
+    jp: "投ゴロを5回以上処理"
+  },
+  "奪三振": {
+    zh: "奪三振 10 次以上(球速145km/h以上、総変化量5以上)",
+    jp: "奪三振を10個以上取る(球速145km/h以上、変化球の総変化量5以上)"
+  },
+  "調子安定(投)": {
+    zh: "狀態「不調」以下連續解決 7 名打者出局(球速135km/h以上、コントロールD以上、スタミナD以上、総変化量2以上)",
+    jp: "不調以下で7者連続凡打に打ち取る(球速135km/h以上、コントロールD以上、スタミナD以上、変化球の総変化量2以上)"
+  },
+  "ノビ": {
+    zh: "【+1】無安打完封(球速145km/h以上) ／ 【+2】無安打完封(球速150km/h以上)",
+    jp: "【+1】無安打完封(球速145km/h以上) ／ 【+2】無安打完封(球速150km/h以上)"
+  },
+  "低め〇": {
+    zh: "下達戰術指示「低め中心」並解決 5 名以上打者出局(コントロールC以上)",
+    jp: "戦術指示の「低め中心」で5人以上凡打に抑える(コントロールC以上)"
+  },
+  "フライボールピッチャー": {
+    zh: "單場製造 15 個以上飛球出局",
+    jp: "1試合にフライアウトを15以上"
+  },
+  // 野手
+  "アベレージヒッター": {
+    zh: "在夏甲 2 場比賽或春甲 2 場比賽中連續達成猛打賞(每次大會個別判定)(ミートC以上)",
+    jp: "夏の甲子園2試合または春の甲子園2試合で連続猛打賞を達成(大会ごとに判定)(ミートC以上)"
+  },
+  "存在感(野手)": {
+    zh: "【存在感】敬遠與全壘打合計3以上(30%)或上壘率100%且4安打以上(ミートC或パワーC以上) ／ 【威圧感】敬遠與全壘打合計4以上(30%)或上壘率100%且5安打以上(ミートB或パワーB以上)",
+    jp: "【存在感】敬遠数と本塁打の合計数が3以上(30%)、または出塁率100%で4安打以上(ミートC・パワーC以上) ／ 【威圧感】敬遠数と本塁打の合計数が4以上(30%)、または出塁率100%で5安打以上(ミートB・パワーB以上)"
+  },
+  "意外性": {
+    zh: "單場 4 安打以上(ミートD以下、パワーD以下)",
+    jp: "4安打以上(ミートD以下、パワーD以下)"
+  },
+  "カット打ち": {
+    zh: "站上打擊區 3 打席以上，且平均投球數在 6 球以上",
+    jp: "3打席以上立ち平均投球数が6以上"
+  },
+  "固め打ち": {
+    zh: "單場 4 安打以上",
+    jp: "4安打以上"
+  },
+  "逆境〇": {
+    zh: "擊出追平分安打或逆轉安打",
+    jp: "同点打または逆転打を打つ"
+  },
+  "キャッチャー": {
+    zh: "【+1】球隊以無安打無失分獲勝時捕手蹲滿整場 ／ 【+2】球隊以完全比賽獲勝時捕手蹲滿整場(須具備捕手適性)",
+    jp: "【+1】ノーヒットノーランでの勝利時に捕手でフルイニング出場 ／ 【+2】完全試合での勝利時に捕手でフルイニング出場(捕手適性必須)"
+  },
+  "決勝打": {
+    zh: "甲子園大會單場比賽中，第 6 局以後擊出 2 支以上超前分安打",
+    jp: "甲子園大会の1試合中、6回以降に勝ち越し打を2本以上放つ"
+  },
+  "広角打法": {
+    zh: "往反方向擊出 1 支以上全壘打(若已持有パワーヒッター則需 2 支以上)(ミートD以上、パワーD以上)",
+    jp: "流し方向に本塁打1本以上(パワーヒッターを所持している場合は2本以上)(ミートD以上、パワーD以上)"
+  },
+  "サヨナラ男(安打)": {
+    zh: "擊出再見安打(對象為全壘打以外的安打)",
+    jp: "サヨナラ安打を打つ(本塁打以外の安打が対象)"
+  },
+  "サヨナラ男(本壘打)": {
+    zh: "擊出再見全壘打",
+    jp: "サヨナラ本塁打を打つ"
+  },
+  "走塁": {
+    zh: "【+1】單場擊出 2 支以上三壘安打(走力D以上)",
+    jp: "【+1】三塁打を2本以上(走力D以上)"
+  },
+  "送球": {
+    zh: "【+1】擔任捕手時成功阻殺盗塁 3 次(肩力D以上)",
+    jp: "【+1】捕手が盗塁を3回防ぐ(肩力D以上)"
+  },
+  "対エース〇": {
+    zh: "從強豪以上的對手先發投手手中擊出 5 支以上安打",
+    jp: "強豪以上の相手の先発投手から5安打以上"
+  },
+  "代打〇": {
+    zh: "以代打身分上場並擊出帶有打點的安打(ミートD以上、パワーD以上)",
+    jp: "代打で打点を挙げる(ミートD以上、パワーD以上)"
+  },
+  "対左投手": {
+    zh: "【+1】從左投手手中擊出 3 支以上安打 ／ 【+2】夏甲 2 場或春甲 2 場比賽中從左投手手中累計擊出 4 支以上安打",
+    jp: "【+1】左投手から3安打以上 ／ 【+2】夏の甲子園2試合または春の甲子園2試合で、左投手から4安打以上"
+  },
+  "チャンス": {
+    zh: "【+1】得點圈有人時擊出 2 支以上安打(ミートD或パワーD以上) ／ 【+2】夏甲2場或春甲2場得點圈累計2安打以上・不可跨大會(ミートC或パワーC以上)",
+    jp: "【+1】得点圏において2安打以上(ミートD/パワーD以上) ／ 【+2】夏・春の甲子園2試合で得点圏2安打以上・大会またぎ不可(ミートC/パワーC以上)"
+  },
+  "チャンスメーカー": {
+    zh: "壘上無人時擊出 3 支以上安打",
+    jp: "ランナーなしの状況で3安打以上"
+  },
+  "調子安定(野)": {
+    zh: "狀態「不調」以下單場擊出 4 支以上安打(ミートC以上)",
+    jp: "不調以下で4安打以上(ミートC以上)"
+  },
+  "盗塁": {
+    zh: "【+1】單場盗塁成功 3 次以上(走力D以上) ／ 【+2】單場盗塁成功 4 次以上(走力C以上)",
+    jp: "【+1】盗塁を3回以上成功(走力D以上) ／ 【+2】盗塁を4回以上成功(走力C以上)"
+  },
+  "内野安打〇": {
+    zh: "單場擊出 2 支以上內野安打(走力C以上)",
+    jp: "内野安打を2安打以上(走力C以上)"
+  },
+  "流し打ち": {
+    zh: "往反方向擊出 2 支以上安打(ミートC以上)",
+    jp: "流し方向に2安打以上(ミートC以上)"
+  },
+  "粘り打ち": {
+    zh: "讓投手投出 7 球以上後擊出 1 支以上安打(ミートC以上)",
+    jp: "投手に7球以上投げさせたあとの安打が1本以上(ミートC以上)"
+  },
+  "パワーヒッター": {
+    zh: "①夏季縣大會決賽或秋季地區大會2回戰擊出3轟 ②春/夏甲決賽或秋季全國決勝戰擊出2轟(若持有ラインドライブ則①4轟②3轟)(パワーC以上)",
+    jp: "①夏の県大会決勝か秋の地区大会2回戦で3本塁打 ②春夏甲子園決勝か秋の全国決勝で2本塁打(ラインドライブ所持時は①4本②3本)(パワーC以上)"
+  },
+  "バント職人": {
+    zh: "【バント〇】單場觸擊成功 2 次以上",
+    jp: "【バント〇】バント2回以上成功"
+  },
+  "プルヒッター": {
+    zh: "往拉打方向擊出 1 支以上全壘打(若已持有広角打法則需 2 支以上)(パワーC以上)",
+    jp: "引っ張り方向に本塁打1本以上(広角打法を所持している場合は2本以上)(パワーC以上)"
+  },
+  "マルチ弾": {
+    zh: "單場擊出 3 支以上全壘打(パワーC以上)",
+    jp: "1試合に本塁打3本以上(パワーC以上)"
+  },
+  "満塁男(安打)": {
+    zh: "滿壘時擊出 1 支以上安打(對象為全壘打以外的安打)",
+    jp: "満塁で1安打以上(本塁打以外の安打が対象)"
+  },
+  "満塁男(本壘打)": {
+    zh: "滿壘時擊出全壘打",
+    jp: "満塁で本塁打を打つ"
+  },
+  "ラインドライブ": {
+    zh: "擊出 2 支以上平飛球安打(若已持有パワーヒッター則需 3 支以上)",
+    jp: "ライナー性のヒット2本以上(パワーヒッターを所持している場合は3本以上)"
+  },
+  "レーザービーム": {
+    zh: "守備外野時完成 1 次以上助殺(肩力C以上)",
+    jp: "外野を守っているときに捕殺が1回以上(肩力C以上)"
+  },
+  // 其他
+  "速球中心": {
+    zh: "單場下達 5 次以上戰術指示「速球中心」並結束打席",
+    jp: "戦術指示で5回以上「速球中心」を出して打席を終える"
+  },
+  "変化球中心": {
+    zh: "單場下達 5 次以上戰術指示「変化球中心」並結束打席",
+    jp: "戦術指示で5回以上「変化球中心」を出して打席を終える"
+  },
+  "強振多用": {
+    zh: "單場下達 5 次以上戰術指示「強振多用」並結束打席",
+    jp: "戦術指示で5回以上「強振多用」を出して打席を終える"
+  },
+  "ミート多用": {
+    zh: "單場下達 5 次以上戰術指示「ミート多用」並結束打席",
+    jp: "戦術指示で5回以上「ミート多用」を出して打席を終える"
+  },
+  "慎重打法": {
+    zh: "單場下達 5 次以上戰術指示「慎重打法」並結束打席",
+    jp: "戦術指示で5回以上「慎重打法」を出して打席を終える"
+  },
+  "慎重盗塁": {
+    zh: "走力 A 以上，且在擁有 5 次以上盗塁機會的情況下 1 次盗塁都沒嘗試",
+    jp: "走力A以上で、盗塁機会が5回以上ありながら1回も盗塁を試みない"
+  },
+  "積極打法": {
+    zh: "單場下達 5 次以上戰術指示「積極打法」並結束打席",
+    jp: "戦術指示で5回以上「積極打法」を出して打席を終える"
+  },
+  "積極盗塁": {
+    zh: "單場下達 3 次以上戰術指示「盗塁」並嘗試盗塁",
+    jp: "戦術指示で3回以上「盗塁」を試みる"
+  },
+  "選球眼": {
+    zh: "靠四壞球上壘 3 次以上(ミートD以上、パワーD以上)",
+    jp: "四球で3回以上出塁(ミートD以上、パワーD以上)"
+  },
+  "チームプレイ×": {
+    zh: "單場擊出 2 次以上雙殺打",
+    jp: "併殺が2回以上"
+  },
+  "チームプレイ〇": {
+    zh: "單場觸擊成功 2 次以上，且 0 次雙殺打",
+    jp: "バント2回以上成功かつ併殺に一度もならない"
+  },
+  "人気者": {
+    zh: "【投手／野手共通】在春甲或夏甲決賽達成以下任一條件(成為勝投且防禦率未滿 2.00、奪三振 10 次以上、單場 3 安打以上、擊出全壘打)",
+    jp: "【投手・野手共通】春または夏の甲子園決勝でつぎのいずれかを果たす(勝利投手かつ防御率2.00未満、奪三振10以上、3安打以上、本塁打を打つ)"
+  }
+};
 const TIERED_DATA = {
   pitcher: [
     { id: "ノビ", name: "ノビ", gold: "怪童" },
@@ -881,9 +1203,21 @@ const NORMAL_DATA = {
       { id: "バズーカ送球", blue: null, gold: "バズーカ送球" }
     ]
   },
-  common: {
-    "事件共通 / イベント共通": [
-      { id: "国際大会〇", blue: "国際大会〇", gold: null }
+  other: {
+    "事件・比賽其他特能 / イベント・試合その他特能": [
+      { id: "国際大会〇", blue: "国際大会〇", gold: null },
+      { id: "人気者", blue: "人気者", gold: null },
+      { id: "速球中心", blue: "速球中心", gold: null },
+      { id: "変化球中心", blue: "変化球中心", gold: null },
+      { id: "強振多用", blue: "強振多用", gold: null },
+      { id: "ミート多用", blue: "ミート多用", gold: null },
+      { id: "慎重打法", blue: "慎重打法", gold: null },
+      { id: "慎重盗塁", blue: "慎重盗塁", gold: null },
+      { id: "積極打法", blue: "積極打法", gold: null },
+      { id: "積極盗塁", blue: "積極盗塁", gold: null },
+      { id: "選球眼", blue: "選球眼", gold: null },
+      { id: "チームプレイ〇", blue: "チームプレイ〇", gold: null },
+      { id: "チームプレイ×", blue: "チームプレイ×", gold: null }
     ]
   }
 };
@@ -989,7 +1323,7 @@ const CAMP_DATA = [
     ]
   }
 ];
-const STORAGE_KEY = "pawapuro_2026_eikan_tracker_v5";
+const STORAGE_KEY = "pawapuro_2026_eikan_tracker_v7";
 
 function getDefaultState() {
   const grades = {};
@@ -1009,12 +1343,17 @@ let state = loadState();
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("pawapuro_2026_eikan_tracker_v1");
+    const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem("pawapuro_2026_eikan_tracker_v6")
+      || localStorage.getItem("pawapuro_2026_eikan_tracker_v5")
+      || localStorage.getItem("pawapuro_2026_eikan_tracker_v1");
     if (!raw) return getDefaultState();
     const parsed = JSON.parse(raw);
     const def = getDefaultState();
+    const validTabs = new Set(["pitcher", "fielder", "other"]);
+    const savedTab = validTabs.has(parsed.tab) ? parsed.tab : "pitcher";
     return {
-      tab: parsed.tab || "pitcher",
+      tab: savedTab,
       grades: { ...def.grades, ...(parsed.grades || {}) },
       acquired: parsed.acquired || {},
       reserved: parsed.reserved || {},
@@ -1143,15 +1482,29 @@ function renderTags(skillName, goldName) {
   }).join("")}</span>`;
 }
 
+function renderMatchCondition(id, isTiered) {
+  const cond = MATCH_CONDITIONS[id];
+  if (!cond) return "";
+  const cls = isTiered ? "tiered-cond-row" : "card-cond";
+  return `
+    <div class="${cls}">
+      <div class="cond-title">比賽中取得條件 ／ 試合中の取得条件：</div>
+      <div>${cond.zh}</div>
+      <div class="cond-jp">${cond.jp}</div>
+    </div>
+  `;
+}
+
 function renderOverview() {
-  ["pitcher", "fielder", "common"].forEach(t => {
-    document.getElementById("tab-" + t).classList.toggle("active", state.tab === t);
+  ["pitcher", "fielder", "other"].forEach(t => {
+    const btn = document.getElementById("tab-" + t);
+    if (btn) btn.classList.toggle("active", state.tab === t);
   });
 
   const container = document.getElementById("overview-content");
   let html = "";
 
-  // 階梯特能區（維持原樣不變）
+  // 階梯特能區
   if (state.tab === "pitcher" || state.tab === "fielder") {
     html += `<div class="sub-title">階梯式特能（預設 G，達 A 或點亮金特即達成） ／ 段階式特能（初期G、A到達または金特で達成）</div>`;
     html += `<div class="tiered-list">`;
@@ -1183,6 +1536,7 @@ function renderOverview() {
           ${gradeBtns}
           <button class="gold-btn${goldActive}" onclick="toggleGold('${item.id}')">${item.gold}</button>
           <button class="reserve-btn${resActive}" onclick="toggleReserve('${item.id}')">預定/予定</button>
+          ${renderMatchCondition(item.id, true)}
         </div>
       `;
     });
@@ -1224,6 +1578,7 @@ function renderOverview() {
             ${renderTags(item.id, item.gold)}
             <button class="reserve-btn${resAct}" onclick="toggleReserve('${item.id}')">預定/予定</button>
           </div>
+          ${renderMatchCondition(item.id, false)}
         </div>
       `;
     });
@@ -1343,14 +1698,14 @@ function renderCamp() {
           let pillCls = "camp-pill";
           let label = raw;
 
+          // 總覽點選習得金特時，訓練牌統一亮藍色（is-blue）
           if (parsed.isTiered) {
             const id = parsed.baseId;
             const gIdx = state.grades[id] ?? 0;
             const acq = state.acquired[id];
             const res = !!state.reserved[id];
             label = `${raw}(${GRADES[gIdx]})`;
-            if (acq === "gold") pillCls += " is-gold";
-            else if (gIdx === 6) pillCls += " is-blue";
+            if (acq === "gold" || gIdx === 6) pillCls += " is-blue";
             else if (res) pillCls += " is-reserved";
           } else {
             const mapped = findNormalIdByCampName(raw);
@@ -1359,11 +1714,10 @@ function renderCamp() {
             const conf = hasConflict(mapped.id);
 
             if (mapped.isGoldCard) {
-              if (acq === "gold") pillCls += " is-gold";
+              if (acq === "gold") pillCls += " is-blue";
               else if (res) pillCls += " is-reserved";
             } else {
-              if (acq === "gold") pillCls += " is-gold";
-              else if (acq === "blue") pillCls += " is-blue";
+              if (acq === "gold" || acq === "blue") pillCls += " is-blue";
               else if (conf) pillCls += " is-conflict";
               else if (res) pillCls += " is-reserved";
             }
