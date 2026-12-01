@@ -699,6 +699,64 @@
     color: #cbd5e1;
     font-size: 0.82rem;
   }
+  /* 特殊事件三欄並排區塊 */
+  .event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px 18px 18px 18px;
+    border-top: 1px dashed var(--border);
+    background: var(--panel-2);
+  }
+  @media (max-width: 960px) {
+    .event-grid { grid-template-columns: 1fr; }
+  }
+  .event-col {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .event-col.ev-interview { border-top: 4px solid #f472b6; }
+  .event-col.ev-flag { border-top: 4px solid #34d399; }
+  .event-col.ev-river { border-top: 4px solid #22d3ee; }
+
+  .event-col-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #334155;
+  }
+  .ev-interview .event-col-title { color: #f9a8d4; }
+  .ev-flag .event-col-title { color: #6ee7b7; }
+  .ev-river .event-col-title { color: #67e8f9; }
+
+  .event-cond {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    background: rgba(30, 41, 59, 0.7);
+    border-radius: 6px;
+    padding: 6px 8px;
+    line-height: 1.45;
+  }
+  .event-sub {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-top: 2px;
+  }
+  .event-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 0.8rem;
+    color: #f1f5f9;
+    line-height: 1.5;
+  }
+  .event-list li { margin-bottom: 3px; }
+  .event-list b { color: #93c5fd; }
 
 </style>
 </head>
@@ -797,6 +855,104 @@
     <div id="camp-content"></div>
   </div>
 </div>
+  <details class="guide-box">
+    <summary class="guide-summary">
+      <span class="guide-arrow">▶</span>
+      <span>🎯 特殊事件特能取得一圖流（藍格記者採訪／白格優勝旗／白格河川敷跑步） ／ 特殊イベント特能一覧（青マス取材・白マス優勝旗・白マス河川敷）（クリックで開閉）</span>
+    </summary>
+    <div class="event-grid">
+      <!-- 1. 記者採訪 -->
+      <div class="event-col ev-interview">
+        <div class="event-col-title">📺 藍格記者採訪 ／ 甲子園出場インタビュー（青マス）</div>
+        <div class="event-cond">
+          <b>發生條件</b>：已確定甲子園出場，且於 <b>7/21～30</b> 或 <b>2/1～10</b> 觸發（每位球員單次採訪<b>最多取得 1 個特能</b>）<br>
+          <span style="opacity:0.85;">発生条件：甲子園出場決定後、7/21～30 または 2/1～10 に発生（1選手につき最大1つ取得）</span>
+        </div>
+        <div class="event-sub">【打擊力】打撃力を鍛えたことが大きいです</div>
+        <ul class="event-list">
+          <li><b>ミートB以上(10%)</b>：アベレージヒッター</li>
+          <li><b>パワーB以上(10%)</b>：パワーヒッター、プルヒッター</li>
+          <li><b>ミートC以上 かつ パワーC以上(10%)</b>：広角打法</li>
+          <li><b>ミートC以上(10%)</b>：流し打ち、固め打ち、弾道+1</li>
+        </ul>
+        <div class="event-sub">【機動力】機動力を鍛えたことが大きいです</div>
+        <ul class="event-list">
+          <li><b>走力C以上(10%)</b>：走塁+1、盗塁+1、内野安打〇、ヘッドスライディング、プレッシャーラン、かく乱</li>
+          <li><b>「バント〇」取得済み(20%)</b>：バント職人</li>
+          <li><b>パワーE以下(5%)</b>：バント〇</li>
+        </ul>
+        <div class="event-sub">【守備力】守備力を鍛えたことが大きいです</div>
+        <ul class="event-list">
+          <li><b>肩力B以上(10%)</b>：レーザービーム</li>
+          <li><b>守備力B以上(10%)</b>：守備職人</li>
+          <li><b>捕球C以上(10%)</b>：守備職人</li>
+          <li><b>守備力C以上(10%)</b>：送球+1</li>
+          <li><b>肩力C以上(10%)</b>：送球+1</li>
+          <li><b>守備力E以上・捕手のみ(10%)</b>：ホーム死守</li>
+        </ul>
+        <div class="event-sub">【投手力】投手力を鍛えたことが大きいです</div>
+        <ul class="event-list">
+          <li><b>球速150km/h以上(10%)</b>：ジャイロボール、重い球</li>
+          <li><b>球速140km/h以上(10%)</b>：ノビ+1、球持ち〇</li>
+          <li><b>コントロールC以上(10%)</b>：低め〇</li>
+          <li><b>コントロールE以下(10%)</b>：逃げ球</li>
+          <li><b>スタミナC以上(10%)</b>：尻上がり</li>
+          <li><b>総変化量4以上(10%)</b>：キレ〇</li>
+          <li><b>変化球3球種以上所持(10%)</b>：リリース〇</li>
+        </ul>
+      </div>
+
+      <!-- 2. 白格優勝旗 -->
+      <div class="event-col ev-flag">
+        <div class="event-col-title">🚩 白格優勝旗 ／ 輝く優勝旗（白マス）</div>
+        <div class="event-cond">
+          <b>發生條件</b>：持有深紅（夏甲）或紫紺（春甲）優勝旗，依事件發生<b>當下所處的「育成方針」</b>自動判定（取得機率皆為 <b>10%</b>）<br>
+          <span style="opacity:0.85;">発生条件：深紅か紫紺の優勝旗を所持し、発生時の「育成方針」に応じて自動判定（確率はいずれも10%）</span>
+        </div>
+        <div class="event-sub">【平衡重視型】バランス重視タイプ</div>
+        <ul class="event-list">
+          <li><b>投手(10%)</b>：対ピンチ+1、対左打者+1、低め〇、リリース〇</li>
+          <li><b>野手(10%)</b>：チャンス+1、対左投手+1、守備職人、バント+1</li>
+        </ul>
+        <div class="event-sub">【打擊力重視型】打撃力重視タイプ</div>
+        <ul class="event-list">
+          <li><b>特能(10%)</b>：流し打ち、粘り打ち、固め打ち、逆境〇、対変化球〇、対ストレート〇、カット打ち、決勝打</li>
+        </ul>
+        <div class="event-sub">【機動力重視型】機動力重視タイプ</div>
+        <ul class="event-list">
+          <li><b>特能(10%)</b>：盗塁+1、走塁+1、内野安打〇、バント+1、ヘッドスライディング、ホーム突入、プレッシャーラン、かく乱</li>
+        </ul>
+        <div class="event-sub">【守備・投手力重視型】守備・投手力重視タイプ</div>
+        <ul class="event-list">
+          <li><b>投手(10%)</b>：打球反応〇、安全圏◯、火消し、ストライク先行</li>
+          <li><b>野手(10%)</b>：送球+1、ブロッキング（捕手のみ）、高速チャージ（一・三塁手のみ）、レーザービーム（外野手のみ）</li>
+        </ul>
+      </div>
+
+      <!-- 3. 白格河川敷跑步 -->
+      <div class="event-col ev-river">
+        <div class="event-col-title">🏃 白格河川敷跑步 ／ 河川敷で走り込み（白マス）</div>
+        <div class="event-cond">
+          <b>觸發條件</b>：選擇「<b>繼續練習（練習を続ける）</b>」且<b>未受傷</b>，觸發「<b>有所領悟（何かをひらめいたとき）</b>」時隨機取得任一特能（受傷率：体力3以上 10% ／ 2 為 30% ／ 1 為 50%）<br>
+          <span style="opacity:0.85;">発生条件：「練習を続ける」を選択しケガせず「何かをひらめいたとき」にランダムで1つ取得（ケガ率：体力3以上10% / 2は30% / 1は50%）</span>
+        </div>
+        <div class="event-sub">【投手特能 ／ 投手】</div>
+        <ul class="event-list">
+          <li>尻上がり</li>
+          <li>緊急登板〇</li>
+          <li>回またぎ〇</li>
+          <li>根性〇</li>
+        </ul>
+        <div class="event-sub">【野手特能 ／ 野手】</div>
+        <ul class="event-list">
+          <li>走塁+1</li>
+          <li>内野安打〇</li>
+          <li>ホーム突入</li>
+          <li>逆境〇</li>
+        </ul>
+      </div>
+    </div>
+  </details>
 
 <script>
 const GRADES = ['G', 'F', 'E', 'D', 'C', 'B', 'A'];
@@ -815,7 +971,7 @@ const MVP_GOLD_SKILLS = new Set([
 ]);
 
 const TAG_LABEL_MAP = {
-  "記者採訪": "記者採訪 / 取材",
+  "記者採訪": "藍格記者採訪 / 青マス取材",
   "白格優勝旗": "白格優勝旗 / 白マス優勝旗",
   "白格河川敷跑步": "白格河川敷跑步 / 白マス河川敷",
   "捕手適性專用": "捕手適性專用 / 捕手専用",
