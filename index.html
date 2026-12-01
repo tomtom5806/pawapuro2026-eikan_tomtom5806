@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>實況野球 2026 榮冠模式｜全特能一圖流＆合宿訓練牌追蹤器</title>
+<title>實況野球 2026 榮冠模式｜全特能一圖流＆合宿訓練牌｜パワプロ2026 栄冠ナイン 全特能一覧＆合宿練習カード</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -21,50 +21,65 @@
     --purple-border: #c4b5fd;
     --conflict-bg: #991b1b;
     --conflict-border: #f87171;
+    --cand-bg: #1e3a8a;
+    --cand-border: #38bdf8;
+    --done-bg: #064e3b;
+    --done-border: #34d399;
   }
-  * {
-    box-sizing: border-box;
-    font-family: "UD Shin Go Pro", "UD Shin Go NT", "DFMaruGothic-Bd", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo UI", "Noto Sans TC", sans-serif;
-  }
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
   body {
     margin: 0;
     padding: 18px;
     background: var(--bg);
     color: var(--text);
-    font-size: 16px;
+    font-family: "UD Shin Go Pro", "DFMaruGothic-Bd", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans TC", sans-serif;
     font-weight: 600;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
   .container { max-width: 1360px; margin: 0 auto; }
+
   header {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 14px;
+    gap: 16px;
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-bottom: 16px;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .title-area {
+    flex: 1 1 380px;
+    min-width: 280px;
   }
   .title-area h1 {
-    margin: 0 0 6px 0;
-    font-size: 1.38rem;
+    margin: 0 0 8px 0;
+    font-size: 1.32rem;
     font-weight: 700;
     color: #fff;
     letter-spacing: 0.02em;
   }
+  .title-area .sub-jp {
+    display: block;
+    font-size: 0.92rem;
+    color: #93c5fd;
+    font-weight: 600;
+    margin-top: 2px;
+  }
   .legend {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 0.92rem;
-    color: var(--muted);
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin-top: 10px;
   }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
   .dot.blue { background: var(--blue-bg); border: 1px solid var(--blue-border); }
   .dot.gold { background: var(--gold-bg); border: 1px solid var(--gold-border); }
   .dot.purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
@@ -73,66 +88,88 @@
   .header-right {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 560px;
+    justify-content: flex-end;
   }
 
-  /* 角落星數習得機率參考小表 */
-  .rate-corner-box {
+  .ref-box {
     background: var(--panel-2);
-    border: 1px solid #475569;
-    border-radius: 8px;
-    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
     font-size: 0.82rem;
   }
-  .rate-corner-title {
-    color: #fbbf24;
+  .ref-box-title {
+    font-size: 0.86rem;
     font-weight: 700;
-    margin-bottom: 3px;
-    text-align: center;
-    font-size: 0.84rem;
+    color: #fbbf24;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed #334155;
+    padding-bottom: 4px;
   }
-  .rate-table {
+  .prob-table {
     border-collapse: collapse;
     text-align: center;
-    color: #e2e8f0;
+    width: 100%;
+    min-width: 210px;
   }
-  .rate-table th,
-  .rate-table td {
+  .prob-table th, .prob-table td {
     border: 1px solid #334155;
-    padding: 2px 8px;
+    padding: 3px 8px;
     white-space: nowrap;
   }
-  .rate-table th {
+  .prob-table th {
     background: #0f172a;
     color: #93c5fd;
     font-weight: 700;
   }
-  .rate-table td.star-col {
-    color: #fde047;
+  .prob-table td:first-child {
+    color: #fbbf24;
     font-weight: 700;
   }
 
-  .controls { display: flex; align-items: center; gap: 8px; }
+  .conflict-ref-box {
+    max-width: 440px;
+  }
+  .conflict-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    max-height: 158px;
+    overflow-y: auto;
+  }
+  .conflict-pair {
+    background: rgba(153, 27, 27, 0.28);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
   .btn-reset {
     background: #334155;
     color: #f8fafc;
     border: 1px solid #475569;
-    border-radius: 8px;
-    padding: 9px 16px;
-    font-size: 0.95rem;
-    font-weight: 600;
+    border-radius: 9px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: inherit;
     cursor: pointer;
     transition: background 0.15s;
+    white-space: nowrap;
   }
   .btn-reset:hover { background: #dc2626; border-color: #ef4444; }
-
   .section-box {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
   .tabs {
     display: flex;
@@ -144,15 +181,16 @@
     padding-bottom: 12px;
     margin-bottom: 16px;
   }
-  .tab-group { display: flex; gap: 8px; }
+  .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
   .tab-btn {
     background: var(--panel-2);
     color: var(--muted);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 8px 20px;
-    font-size: 1.02rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
     cursor: pointer;
   }
   .tab-btn.active {
@@ -160,10 +198,9 @@
     color: #fff;
     border-color: #60a5fa;
   }
-  .stats-bar { font-size: 0.98rem; color: #cbd5e1; font-weight: 600; }
 
   .sub-title {
-    font-size: 1.08rem;
+    font-size: 1.02rem;
     font-weight: 700;
     color: #e2e8f0;
     margin: 16px 0 10px 0;
@@ -171,7 +208,7 @@
     border-left: 4px solid #3b82f6;
   }
 
-  /* 階梯式特能對齊表格 */
+  /* 階梯式特能 */
   .tiered-list {
     display: flex;
     flex-direction: column;
@@ -180,14 +217,14 @@
   }
   .tiered-row {
     display: grid;
-    grid-template-columns: minmax(215px, 260px) 245px minmax(165px, 200px) 70px;
+    grid-template-columns: minmax(215px, 275px) 245px minmax(175px, 210px) 84px;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     background: var(--panel-2);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 14px;
-    min-width: 730px;
+    border-radius: 9px;
+    padding: 8px 12px;
+    min-width: 750px;
     transition: all 0.15s;
   }
   .tiered-row.is-blue { background: var(--blue-bg); border-color: var(--blue-border); color: #fff; }
@@ -199,13 +236,13 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 5px;
-    font-size: 1.02rem;
-    font-weight: 600;
+    font-size: 0.98rem;
+    font-weight: 700;
   }
 
   /* 小標籤獨立配色 */
   .tag-badge {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 4px;
@@ -213,7 +250,7 @@
     border: 1px solid rgba(255, 255, 255, 0.25);
     color: #e2e8f0;
     white-space: nowrap;
-    line-height: 1.35;
+    line-height: 1.3;
   }
   .tag-badge.tag-interview {
     background: #312e81;
@@ -249,15 +286,13 @@
     background: linear-gradient(135deg, #fde047, #f59e0b);
     border-color: #fef08a;
     color: #111827;
-    font-weight: 700;
-    box-shadow: 0 0 6px rgba(250, 204, 21, 0.35);
+    font-weight: 800;
   }
   .tiered-row.is-gold .tag-badge.tag-mvp,
   .skill-card.is-gold .tag-badge.tag-mvp {
     background: #111827;
     border-color: #111827;
     color: #fde047;
-    box-shadow: none;
   }
 
   .grade-grid {
@@ -268,9 +303,10 @@
   }
   .grade-btn {
     padding: 5px 0;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    border-radius: 4px;
+    font-family: inherit;
+    border-radius: 5px;
     border: 1px solid #475569;
     background: #0f172a;
     color: #94a3b8;
@@ -295,8 +331,9 @@
 
   .gold-btn, .blue-btn, .reserve-btn {
     padding: 5px 8px;
-    font-size: 0.92rem;
-    font-weight: 600;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: inherit;
     border-radius: 6px;
     cursor: pointer;
     border: 1px solid #475569;
@@ -308,20 +345,19 @@
   .gold-btn { border-color: #b45309; color: #fcd34d; }
   .gold-btn.active { background: #fef08a; border-color: #ca8a04; color: #111827; }
   .blue-btn.active { background: #dbeafe; border-color: #ffffff; color: #1e3a8a; }
-  .reserve-btn { font-size: 0.82rem; padding: 3px 7px; color: #c4b5fd; border-color: #6d28d9; flex-shrink: 0; }
+  .reserve-btn { font-size: 0.78rem; padding: 3px 7px; color: #c4b5fd; border-color: #6d28d9; flex-shrink: 0; }
   .reserve-btn.active { background: #ede9fe; border-color: #ffffff; color: #4c1d95; }
-
   /* 普通特能卡片網格 */
   .star-group { margin-bottom: 14px; }
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 9px;
   }
   .skill-card {
     background: var(--panel-2);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 9px 10px;
     display: flex;
     flex-direction: column;
@@ -335,7 +371,6 @@
   .skill-card.is-reserved { background: var(--purple-bg); border-color: var(--purple-border); color: #fff; }
   .skill-card.is-conflict { background: var(--conflict-bg); border-color: var(--conflict-border); color: #fecaca; }
 
-  /* 藍特與金特強制同一行不換行 */
   .card-top {
     display: flex;
     flex-wrap: nowrap;
@@ -351,11 +386,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     padding: 5px 7px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     letter-spacing: -0.02em;
   }
 
-  /* 標籤固定左下角、預定鈕固定右下角 */
   .card-bottom {
     display: flex;
     flex-wrap: nowrap;
@@ -379,7 +413,7 @@
 
   /* 合宿訓練牌區塊 */
   .camp-header {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
     margin: 0 0 14px 0;
     color: #fff;
@@ -388,7 +422,7 @@
   }
   .attr-block { margin-bottom: 18px; }
   .attr-title {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 700;
     color: #38bdf8;
     margin-bottom: 9px;
@@ -396,33 +430,78 @@
   .camp-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 12px;
+    gap: 11px;
   }
   .camp-card {
     background: var(--panel-2);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 12px 14px;
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .camp-card.is-candidate {
+    background: var(--cand-bg);
+    border: 2px solid var(--cand-border);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+  .camp-card.is-completed {
+    background: var(--done-bg);
+    border: 2px solid var(--done-border);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
+  }
+
+  .camp-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
   }
   .camp-card-title {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: #f8fafc;
-    margin-bottom: 9px;
-    padding-bottom: 6px;
-    border-bottom: 1px dashed #334155;
+  }
+  .camp-unacquired-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .unacq-badge {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .unacq-badge.all-done {
+    border-color: rgba(52, 211, 153, 0.5);
+    color: #6ee7b7;
+  }
+
+  .camp-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   .camp-star-row {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 7px;
   }
-  .camp-star-row:last-child { margin-bottom: 0; }
   .camp-star-label {
     width: 40px;
     flex-shrink: 0;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: #fbbf24;
     padding-top: 3px;
@@ -431,13 +510,14 @@
     flex: 1;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
   }
   .camp-pill {
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 4px 9px;
-    border-radius: 5px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-family: inherit;
+    padding: 4px 8px;
+    border-radius: 6px;
     border: 1px solid #475569;
     background: #0f172a;
     color: #e2e8f0;
@@ -449,76 +529,106 @@
   .camp-pill.is-gold { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-text); }
   .camp-pill.is-reserved { background: var(--purple-bg); border-color: var(--purple-border); color: #fff; }
   .camp-pill.is-conflict { background: var(--conflict-bg); border-color: var(--conflict-border); color: #fecaca; }
+
+  .camp-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .camp-action-btn {
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: inherit;
+    padding: 3px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #cbd5e1;
+    transition: all 0.12s;
+  }
+  .camp-action-btn.cand-btn {
+    border-color: #0284c7;
+    color: #7dd3fc;
+  }
+  .camp-action-btn.cand-btn.active {
+    background: #38bdf8;
+    border-color: #ffffff;
+    color: #0f172a;
+  }
+  .camp-action-btn.done-btn {
+    border-color: #059669;
+    color: #6ee7b7;
+  }
+  .camp-action-btn.done-btn.active {
+    background: #34d399;
+    border-color: #ffffff;
+    color: #064e3b;
+  }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
     <div class="title-area">
-      <h1>實況野球 2026 榮冠模式｜全特能一圖流＆合宿訓練牌</h1>
+      <h1>
+        實況野球 2026 榮冠模式｜全特能一圖流＆合宿訓練牌
+        <span class="sub-jp">パワプロ2026 栄冠ナイン｜全特殊能力一覧＆合宿練習カード</span>
+      </h1>
       <div class="legend">
-        <span><i class="dot blue"></i>藍特已習得</span>
-        <span><i class="dot gold"></i>金特已習得（覆蓋藍特）</span>
-        <span><i class="dot purple"></i>預定（書本／事件取得）</span>
-        <span><i class="dot conflict"></i>相衝警戒（學習會覆蓋）</span>
+        <span><i class="dot blue"></i>藍特已習得 ／ 青特習得済</span>
+        <span><i class="dot gold"></i>金特已習得（覆蓋藍特）／ 金特習得済（青特上書き）</span>
+        <span><i class="dot purple"></i>預定（打算透過書本／事件取得）／ 予定（本・イベントで取得予定）</span>
+        <span><i class="dot conflict"></i>相衝警戒（學習會覆蓋）／ 競合注意（習得で上書き）</span>
       </div>
     </div>
 
     <div class="header-right">
-      <div class="rate-corner-box" title="各星數特能於特訓與合宿的基礎習得機率">
-        <div class="rate-corner-title">星數習得機率參考（%）</div>
-        <table class="rate-table">
+      <div class="ref-box">
+        <div class="ref-box-title">星數習得機率 ／ ★別習得確率</div>
+        <table class="prob-table">
           <thead>
             <tr>
-              <th>難度</th>
-              <th>2星</th>
-              <th>3星</th>
-              <th>4星</th>
-              <th>5星</th>
-              <th>6星</th>
+              <th>難度 ／ ★</th>
+              <th>特訓</th>
+              <th>合宿</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th>特訓</th>
-              <td>60%</td>
-              <td>50%</td>
-              <td>40%</td>
-              <td>30%</td>
-              <td>20%</td>
-            </tr>
-            <tr>
-              <th>合宿</th>
-              <td>17%</td>
-              <td>14%</td>
-              <td>11%</td>
-              <td>8%</td>
-              <td>5%</td>
-            </tr>
+            <tr><td>★2</td><td>60%</td><td>17%</td></tr>
+            <tr><td>★3</td><td>50%</td><td>14%</td></tr>
+            <tr><td>★4</td><td>40%</td><td>11%</td></tr>
+            <tr><td>★5</td><td>30%</td><td>8%</td></tr>
+            <tr><td>★6</td><td>20%</td><td>5%</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="controls">
-        <button class="btn-reset" onclick="resetAll()">一鍵重置</button>
+      <div class="ref-box conflict-ref-box">
+        <div class="ref-box-title">相衝特能一覽（互斥覆蓋）／ 競合特能一覧（排他・上書き）</div>
+        <div class="conflict-list" id="conflict-ref-list"></div>
       </div>
+
+      <button class="btn-reset" onclick="resetAll()">一鍵重置 ／ リセット</button>
     </div>
   </header>
 
   <div class="section-box">
     <div class="tabs">
       <div class="tab-group">
-        <button class="tab-btn active" id="tab-pitcher" onclick="switchTab('pitcher')">投手</button>
-        <button class="tab-btn" id="tab-fielder" onclick="switchTab('fielder')">野手</button>
-        <button class="tab-btn" id="tab-common" onclick="switchTab('common')">共通</button>
+        <button class="tab-btn active" id="tab-pitcher" onclick="switchTab('pitcher')">投手 ／ 投手</button>
+        <button class="tab-btn" id="tab-fielder" onclick="switchTab('fielder')">野手 ／ 野手</button>
+        <button class="tab-btn" id="tab-common" onclick="switchTab('common')">共通 ／ 共通</button>
       </div>
-      <div class="stats-bar" id="stats-bar">載入中...</div>
     </div>
     <div id="overview-content"></div>
   </div>
 
   <div class="section-box">
-    <h2 class="camp-header">合宿訓練牌</h2>
+    <h2 class="camp-header">合宿訓練牌 ／ 合宿練習カード</h2>
     <div id="camp-content"></div>
   </div>
 </div>
@@ -539,8 +649,18 @@ const MVP_GOLD_SKILLS = new Set([
   "電光石火"
 ]);
 
+const TAG_LABEL_MAP = {
+  "記者採訪": "記者採訪 / 取材",
+  "白格優勝旗": "白格優勝旗 / 白マス優勝旗",
+  "白格河川敷跑步": "白格河川敷跑步 / 白マス河川敷",
+  "捕手適性專用": "捕手適性專用 / 捕手専用",
+  "合宿無": "合宿無 / 合宿なし",
+  "合宿限野手": "合宿限野手 / 合宿野手限定",
+  "MVP": "MVP"
+};
+
 const TAG_CLASS_MAP = {
-  "採訪": "tag-interview",
+  "記者採訪": "tag-interview",
   "白格優勝旗": "tag-flag",
   "白格河川敷跑步": "tag-river",
   "捕手適性專用": "tag-catcher",
@@ -560,31 +680,31 @@ const TAGS_MAP = {
   "死球集中": ["合宿無"],
   "国際大会〇": ["合宿無"],
   "対エース〇": ["合宿限野手"],
-  "アベレージヒッター": ["採訪"],
-  "パワーヒッター": ["採訪"],
-  "プルヒッター": ["採訪"],
-  "広角打法": ["採訪"],
-  "流し打ち": ["採訪", "白格優勝旗"],
-  "固め打ち": ["採訪", "白格優勝旗"],
-  "盗塁": ["採訪"],
-  "走塁": ["採訪", "白格河川敷跑步"],
-  "内野安打〇": ["採訪", "白格河川敷跑步"],
-  "ヘッドスライディング": ["採訪"],
-  "プレッシャーラン": ["採訪"],
-  "かく乱": ["採訪"],
-  "レーザービーム": ["採訪", "白格優勝旗"],
-  "守備職人": ["採訪"],
-  "送球": ["採訪", "白格優勝旗"],
-  "ホーム死守": ["採訪"],
-  "ジャイロボール": ["採訪"],
-  "重い球": ["採訪"],
-  "ノビ": ["採訪"],
-  "球持ち〇": ["採訪"],
-  "低め〇": ["採訪"],
-  "逃げ球": ["採訪"],
-  "尻上がり": ["採訪", "白格河川敷跑步"],
-  "キレ〇": ["採訪"],
-  "リリース〇": ["採訪"],
+  "アベレージヒッター": ["記者採訪"],
+  "パワーヒッター": ["記者採訪"],
+  "プルヒッター": ["記者採訪"],
+  "広角打法": ["記者採訪"],
+  "流し打ち": ["記者採訪", "白格優勝旗"],
+  "固め打ち": ["記者採訪", "白格優勝旗"],
+  "盗塁": ["記者採訪"],
+  "走塁": ["記者採訪", "白格河川敷跑步"],
+  "内野安打〇": ["記者採訪", "白格河川敷跑步"],
+  "ヘッドスライディング": ["記者採訪"],
+  "プレッシャーラン": ["記者採訪"],
+  "かく乱": ["記者採訪"],
+  "レーザービーム": ["記者採訪", "白格優勝旗"],
+  "守備職人": ["記者採訪"],
+  "送球": ["記者採訪", "白格優勝旗"],
+  "ホーム死守": ["記者採訪"],
+  "ジャイロボール": ["記者採訪"],
+  "重い球": ["記者採訪"],
+  "ノビ": ["記者採訪"],
+  "球持ち〇": ["記者採訪"],
+  "低め〇": ["記者採訪"],
+  "逃げ球": ["記者採訪"],
+  "尻上がり": ["記者採訪", "白格河川敷跑步"],
+  "キレ〇": ["記者採訪"],
+  "リリース〇": ["記者採訪"],
   "緊急登板〇": ["白格河川敷跑步"],
   "回またぎ〇": ["白格河川敷跑步"],
   "根性〇": ["白格河川敷跑步"],
@@ -643,15 +763,15 @@ const TIERED_DATA = {
 
 const NORMAL_DATA = {
   pitcher: {
-    "6星": [
+    "6星 / ★6": [
       { id: "存在感(投手)", blue: "存在感(投手)", gold: "威圧感(投手)" }
     ],
-    "5星": [
+    "5星 / ★5": [
       { id: "重い球", blue: "重い球", gold: "怪物球威" },
       { id: "奪三振", blue: "奪三振", gold: "ドクターK" },
       { id: "球持ち〇", blue: "球持ち〇", gold: "ディレイドアーム" }
     ],
-    "4星": [
+    "4星 / ★4": [
       { id: "緩急〇", blue: "緩急〇", gold: "変幻自在" },
       { id: "キレ〇", blue: "キレ〇", gold: "驚異の切れ味" },
       { id: "クロスファイヤー", blue: "クロスファイヤー", gold: "クロスキャノン" },
@@ -666,7 +786,7 @@ const NORMAL_DATA = {
       { id: "火消し", blue: "火消し", gold: "ギアチェンジ" },
       { id: "要所〇", blue: "要所〇", gold: null }
     ],
-    "3星": [
+    "3星 / ★3": [
       { id: "荒れ球", blue: "荒れ球", gold: "暴れ球" },
       { id: "安全圏◯", blue: "安全圏◯", gold: null },
       { id: "球速安定", blue: "球速安定", gold: null },
@@ -680,7 +800,7 @@ const NORMAL_DATA = {
       { id: "ナチュラルシュート", blue: "ナチュラルシュート", gold: null },
       { id: "真っスラ", blue: "真っスラ", gold: null }
     ],
-    "2星": [
+    "2星 / ★2": [
       { id: "回またぎ〇", blue: "回またぎ〇", gold: null },
       { id: "勝ち運", blue: "勝ち運", gold: "勝利の星" },
       { id: "牽制〇", blue: "牽制〇", gold: null },
@@ -692,17 +812,17 @@ const NORMAL_DATA = {
     ]
   },
   fielder: {
-    "6星": [
+    "6星 / ★6": [
       { id: "存在感(野手)", blue: "存在感(野手)", gold: "威圧感(野手)" }
     ],
-    "5星": [
+    "5星 / ★5": [
       { id: "アベレージヒッター", blue: "アベレージヒッター", gold: "安打製造機" },
       { id: "広角打法", blue: "広角打法", gold: "広角砲" },
       { id: "ささやき破り", blue: "ささやき破り", gold: null },
       { id: "パワーヒッター", blue: "パワーヒッター", gold: "アーチスト" },
       { id: "プルヒッター", blue: "プルヒッター", gold: "引っ張り屋" }
     ],
-    "4星": [
+    "4星 / ★4": [
       { id: "アウトコースヒッター", blue: "アウトコースヒッター", gold: "外角必打" },
       { id: "インコースヒッター", blue: "インコースヒッター", gold: "内角必打" },
       { id: "ハイボールヒッター", blue: "ハイボールヒッター", gold: "高球必打" },
@@ -724,7 +844,7 @@ const NORMAL_DATA = {
       { id: "リベンジ", blue: "リベンジ", gold: "逆襲" },
       { id: "レーザービーム", blue: "レーザービーム", gold: "高速レーザー" }
     ],
-    "3星": [
+    "3星 / ★3": [
       { id: "意外性", blue: "意外性", gold: "大番狂わせ" },
       { id: "固め打ち", blue: "固め打ち", gold: "メッタ打ち" },
       { id: "逆境〇", blue: "逆境〇", gold: "火事場の馬鹿力" },
@@ -744,7 +864,7 @@ const NORMAL_DATA = {
       { id: "ラインドライブ", blue: "ラインドライブ", gold: null },
       { id: "満塁男(本壘打)", blue: "満塁男(本壘打)", gold: "恐怖の満塁男" }
     ],
-    "2星": [
+    "2星 / ★2": [
       { id: "悪球打ち", blue: "悪球打ち", gold: null },
       { id: "ダメ押し", blue: "ダメ押し", gold: null },
       { id: "調子安定(野)", blue: "調子安定(野)", gold: null },
@@ -756,18 +876,17 @@ const NORMAL_DATA = {
       { id: "ブロッキング", blue: "ブロッキング", gold: null },
       { id: "死球集中", blue: "死球集中", gold: null }
     ],
-    "獨立金特": [
+    "獨立金特 / 単独金特": [
       { id: "ささやき戦術", blue: null, gold: "ささやき戦術" },
       { id: "バズーカ送球", blue: null, gold: "バズーカ送球" }
     ]
   },
   common: {
-    "事件共通": [
+    "事件共通 / イベント共通": [
       { id: "国際大会〇", blue: "国際大会〇", gold: null }
     ]
   }
 };
-
 const CAMP_DATA = [
   {
     attr: "球速",
@@ -870,8 +989,7 @@ const CAMP_DATA = [
     ]
   }
 ];
-
-const STORAGE_KEY = "pawapuro_2026_eikan_tracker_v1";
+const STORAGE_KEY = "pawapuro_2026_eikan_tracker_v5";
 
 function getDefaultState() {
   const grades = {};
@@ -880,9 +998,10 @@ function getDefaultState() {
   });
   return {
     tab: "pitcher",
-    grades: grades,      // id -> 0..6 (G..A)
-    acquired: {},        // id -> "blue" | "gold"
-    reserved: {}         // id -> true
+    grades: grades,
+    acquired: {},
+    reserved: {},
+    campStatus: {} // cardName -> "candidate" | "completed"
   };
 }
 
@@ -890,7 +1009,7 @@ let state = loadState();
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("pawapuro_2026_eikan_tracker_v1");
     if (!raw) return getDefaultState();
     const parsed = JSON.parse(raw);
     const def = getDefaultState();
@@ -898,7 +1017,8 @@ function loadState() {
       tab: parsed.tab || "pitcher",
       grades: { ...def.grades, ...(parsed.grades || {}) },
       acquired: parsed.acquired || {},
-      reserved: parsed.reserved || {}
+      reserved: parsed.reserved || {},
+      campStatus: parsed.campStatus || {}
     };
   } catch (e) {
     return getDefaultState();
@@ -912,7 +1032,7 @@ function saveState() {
 }
 
 function resetAll() {
-  if (!confirm("確定要一鍵重置所有特能紀錄嗎？")) return;
+  if (!confirm("確定要一鍵重置所有特能與練習牌紀錄嗎？\nすべての特殊能力・練習カードの記録をリセットしますか？")) return;
   const currentTab = state.tab;
   state = getDefaultState();
   state.tab = currentTab;
@@ -990,6 +1110,24 @@ function toggleReserve(id) {
   render();
 }
 
+function toggleCampStatus(cardName, statusType) {
+  if (state.campStatus[cardName] === statusType) {
+    delete state.campStatus[cardName];
+  } else {
+    state.campStatus[cardName] = statusType;
+  }
+  saveState();
+  render();
+}
+
+function renderConflictReference() {
+  const el = document.getElementById("conflict-ref-list");
+  if (!el) return;
+  el.innerHTML = CONFLICT_GROUPS.map(group => {
+    return `<span class="conflict-pair">${group.join(" ⇄ ")}</span>`;
+  }).join("");
+}
+
 function renderTags(skillName, goldName) {
   const baseTags = TAGS_MAP[skillName] ? [...TAGS_MAP[skillName]] : [];
   if (goldName && MVP_GOLD_SKILLS.has(goldName) && !baseTags.includes("MVP")) {
@@ -1000,7 +1138,8 @@ function renderTags(skillName, goldName) {
   }
   return `<span class="tags-inline">${baseTags.map(t => {
     const cls = TAG_CLASS_MAP[t] || "";
-    return `<span class="tag-badge ${cls}">${t}</span>`;
+    const label = TAG_LABEL_MAP[t] || t;
+    return `<span class="tag-badge ${cls}">${label}</span>`;
   }).join("")}</span>`;
 }
 
@@ -1012,23 +1151,9 @@ function renderOverview() {
   const container = document.getElementById("overview-content");
   let html = "";
 
-  // 統計
-  let totalCount = 0;
-  let doneCount = 0;
-  const countSkill = (id) => {
-    totalCount++;
-    if (isAcquiredAny(id)) doneCount++;
-  };
-  TIERED_DATA.pitcher.forEach(x => countSkill(x.id));
-  TIERED_DATA.fielder.forEach(x => countSkill(x.id));
-  Object.values(NORMAL_DATA.pitcher).forEach(arr => arr.forEach(x => countSkill(x.id)));
-  Object.values(NORMAL_DATA.fielder).forEach(arr => arr.forEach(x => countSkill(x.id)));
-  Object.values(NORMAL_DATA.common).forEach(arr => arr.forEach(x => countSkill(x.id)));
-  document.getElementById("stats-bar").textContent = `全特能總進度：${doneCount} / ${totalCount}`;
-
-  // 階梯特能區
+  // 階梯特能區（維持原樣不變）
   if (state.tab === "pitcher" || state.tab === "fielder") {
-    html += `<div class="sub-title">階梯式特能（預設 G，達 A 或點亮金特即達成）</div>`;
+    html += `<div class="sub-title">階梯式特能（預設 G，達 A 或點亮金特即達成） ／ 段階式特能（初期G、A到達または金特で達成）</div>`;
     html += `<div class="tiered-list">`;
     TIERED_DATA[state.tab].forEach(item => {
       const gIdx = state.grades[item.id] ?? 0;
@@ -1057,7 +1182,7 @@ function renderOverview() {
           </div>
           ${gradeBtns}
           <button class="gold-btn${goldActive}" onclick="toggleGold('${item.id}')">${item.gold}</button>
-          <button class="reserve-btn${resActive}" onclick="toggleReserve('${item.id}')">預定</button>
+          <button class="reserve-btn${resActive}" onclick="toggleReserve('${item.id}')">預定/予定</button>
         </div>
       `;
     });
@@ -1097,7 +1222,7 @@ function renderOverview() {
           <div class="card-top">${topBtns}</div>
           <div class="card-bottom">
             ${renderTags(item.id, item.gold)}
-            <button class="reserve-btn${resAct}" onclick="toggleReserve('${item.id}')">預定</button>
+            <button class="reserve-btn${resAct}" onclick="toggleReserve('${item.id}')">預定/予定</button>
           </div>
         </div>
       `;
@@ -1107,7 +1232,6 @@ function renderOverview() {
 
   container.innerHTML = html;
 }
-
 function parseCampSkill(raw) {
   const m = raw.match(/^(.+?)\+(\d+)$/);
   if (m) {
@@ -1120,6 +1244,24 @@ function findNormalIdByCampName(name) {
   if (name === "威圧感(投手)") return { id: "存在感(投手)", isGoldCard: true };
   if (name === "威圧感(野手)") return { id: "存在感(野手)", isGoldCard: true };
   return { id: name, isGoldCard: false };
+}
+
+// 判斷合宿牌中的單一特能是否「尚未習得」（紅色相衝與紫色預定未取得皆算未習得）
+function isCampSkillUnacquired(raw) {
+  const parsed = parseCampSkill(raw);
+  if (parsed.isTiered) {
+    const id = parsed.baseId;
+    if (state.acquired[id] === "gold") return false;
+    if ((state.grades[id] ?? 0) >= 6) return false;
+    return true;
+  } else {
+    const mapped = findNormalIdByCampName(raw);
+    if (mapped.isGoldCard) {
+      return state.acquired[mapped.id] !== "gold";
+    } else {
+      return !isAcquiredAny(mapped.id);
+    }
+  }
 }
 
 function handleCampClick(raw) {
@@ -1163,8 +1305,35 @@ function renderCamp() {
     html += `<div class="attr-title">【${group.attr}】</div>`;
     html += `<div class="camp-grid">`;
     group.cards.forEach(card => {
-      html += `<div class="camp-card">`;
-      html += `<div class="camp-card-title">${card.name}</div>`;
+      const cStatus = state.campStatus[card.name];
+      let cardCls = "camp-card";
+      if (cStatus === "candidate") cardCls += " is-candidate";
+      else if (cStatus === "completed") cardCls += " is-completed";
+
+      // 計算各星數尚未習得的特能數量
+      const starOrder = ["2星", "3星", "4星", "5星", "6星"];
+      const unacqBadges = [];
+      starOrder.forEach(sKey => {
+        if (card.stars[sKey]) {
+          const count = card.stars[sKey].filter(raw => isCampSkillUnacquired(raw)).length;
+          if (count > 0) {
+            unacqBadges.push(`<span class="unacq-badge">${sKey}:${count}個</span>`);
+          }
+        }
+      });
+      const statsHtml = unacqBadges.length > 0
+        ? unacqBadges.join("")
+        : `<span class="unacq-badge all-done">全習得 / 完了</span>`;
+
+      html += `<div class="${cardCls}">`;
+      html += `
+        <div class="camp-card-header">
+          <div class="camp-card-title">${card.name}</div>
+          <div class="camp-unacquired-stats">${statsHtml}</div>
+        </div>
+      `;
+
+      html += `<div class="camp-body">`;
       Object.keys(card.stars).forEach(starKey => {
         html += `<div class="camp-star-row">`;
         html += `<div class="camp-star-label">${starKey}</div>`;
@@ -1205,6 +1374,19 @@ function renderCamp() {
         html += `</div></div>`;
       });
       html += `</div>`;
+
+      const candActive = cStatus === "candidate" ? " active" : "";
+      const doneActive = cStatus === "completed" ? " active" : "";
+      const safeCardName = card.name.replace(/'/g, "\\'");
+
+      html += `
+        <div class="camp-card-footer">
+          <button class="camp-action-btn cand-btn${candActive}" onclick="toggleCampStatus('${safeCardName}', 'candidate')">備選 / 候補</button>
+          <button class="camp-action-btn done-btn${doneActive}" onclick="toggleCampStatus('${safeCardName}', 'completed')">已完成 / 完了</button>
+        </div>
+      `;
+
+      html += `</div>`;
     });
     html += `</div></div>`;
   });
@@ -1213,6 +1395,7 @@ function renderCamp() {
 }
 
 function render() {
+  renderConflictReference();
   renderOverview();
   renderCamp();
 }
