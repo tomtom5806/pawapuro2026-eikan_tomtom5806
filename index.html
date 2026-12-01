@@ -834,6 +834,131 @@
     color: #93c5fd;
     font-weight: 700;
   }
+  /* ===== 手機版專屬響應式排版（僅螢幕寬度 <= 768px 生效，電腦版完全不變） ===== */
+  @media (max-width: 768px) {
+    body { padding: 10px 8px 32px 8px; overflow-x: hidden; }
+
+    /* 1. 頁首改為上下垂直堆疊，防止左右溢出歪斜 */
+    header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 12px;
+    }
+    .title-area h1 { font-size: 1.15rem; line-height: 1.35; }
+    .sub-jp { font-size: 0.82rem; }
+    .legend { font-size: 0.78rem; gap: 6px 10px; }
+
+    /* 機率表與相衝一覽改為上下滿版 */
+    .header-right {
+      flex-direction: column;
+      width: 100%;
+      gap: 10px;
+    }
+    .ref-box, .conflict-ref-box {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* 2. 分頁按鈕與重置列自動換行對齊 */
+    .tabs {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .tab-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 8px 4px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .sort-hint { text-align: right; font-size: 0.82rem; }
+    .header-reset-wrap {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .save-hint { white-space: normal; font-size: 0.75rem; }
+
+    /* 3. 階梯式特能改為兩層卡片式排列（上排：名稱＋金特＋預定；下排：G~A 滿版 7 格） */
+    .tiered-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+    }
+    .skill-name-wrap {
+      flex: 1 1 100%;
+      font-size: 1rem;
+    }
+    .grade-grid {
+      order: 3;
+      width: 100%;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .grade-btn {
+      padding: 7px 0;
+      font-size: 0.92rem;
+    }
+    .tiered-row > .gold-btn {
+      order: 1;
+      flex: 1;
+      font-size: 0.9rem;
+      padding: 6px 8px;
+    }
+    .tiered-row > .reserve-btn {
+      order: 2;
+      padding: 6px 10px;
+    }
+    .tiered-cond-row {
+      order: 4;
+      width: 100%;
+    }
+
+    /* 4. 普通特能卡片改為手機雙欄（或窄螢幕單欄） */
+    .card-grid {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+    }
+    .card-top {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .card-top .blue-btn,
+    .card-top .gold-btn {
+      width: 100%;
+      font-size: 0.88rem;
+      padding: 6px 6px;
+    }
+
+    /* 5. 合宿訓練牌手機適配（圖片微縮至 64px 避免擠壓標題） */
+    .camp-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .camp-card-img {
+      width: 64px;
+      height: 64px;
+    }
+    .camp-card-title { font-size: 1.02rem; }
+    .camp-star-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    /* 6. 使用說明與事件、字典單欄滿版 */
+    .guide-content, .event-grid, .dict-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 
 </style>
 </head>
