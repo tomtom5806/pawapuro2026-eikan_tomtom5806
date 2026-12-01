@@ -778,6 +778,49 @@
   }
   .event-list li { margin-bottom: 3px; }
   .event-list b { color: #93c5fd; }
+  /* ===== 字體放大＆訓練牌圖片樣式 ===== */
+  .sub-title { font-size: 1.15rem; }
+  .skill-name-wrap { font-size: 1.08rem; }
+  .grade-grid { width: 266px; gap: 5px; }
+  .grade-btn { font-size: 1rem; padding: 6px 0; }
+  .tiered-row { grid-template-columns: minmax(225px, 285px) 266px minmax(185px, 220px) 86px; }
+  .tiered-row > .gold-btn { font-size: 1rem; padding: 6px 10px; }
+  .card-top .blue-btn,
+  .card-top .gold-btn { font-size: 0.96rem; padding: 6px 9px; }
+
+  .camp-header { font-size: 1.32rem; }
+  .attr-title { font-size: 1.2rem; }
+  .camp-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .camp-card-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #475569;
+    flex-shrink: 0;
+  }
+  .camp-card-title { font-size: 1.12rem; }
+
+  .header-reset-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .save-hint {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+  .sort-hint {
+    font-size: 0.88rem;
+    color: #93c5fd;
+    font-weight: 700;
+  }
 
 </style>
 </head>
@@ -823,7 +866,10 @@
         <div class="conflict-list" id="conflict-ref-list"></div>
       </div>
 
-      <button class="btn-reset" onclick="resetAll()">一鍵重置 ／ リセット</button>
+      <div class="header-reset-wrap">
+        <span class="save-hint">※ 紀錄會保存在瀏覽器中 ／ ブラウザに自動保存</span>
+        <button class="btn-reset" onclick="resetAll()">一鍵重置 ／ リセット</button>
+      </div>
     </div>
   </header>
   <details class="guide-box">
@@ -887,6 +933,7 @@
         <button class="tab-btn" id="tab-fielder" onclick="switchTab('fielder')">野手 ／ 野手</button>
         <button class="tab-btn" id="tab-other" onclick="switchTab('other')">其他 ／ その他</button>
       </div>
+      <span class="sort-hint">按難度星數排序 ／ ★難易度順</span>
     </div>
     <div id="overview-content"></div>
   </div>
@@ -2040,22 +2087,22 @@ const TIERED_DATA = {
 
 const NORMAL_DATA = {
   pitcher: {
-    "6星 / ★6": [
+    "★6": [
       { id: "存在感(投手)", blue: "存在感(投手)", gold: "威圧感(投手)" }
     ],
-    "5星 / ★5": [
+    "★5": [
       { id: "重い球", blue: "重い球", gold: "怪物球威" },
       { id: "奪三振", blue: "奪三振", gold: "ドクターK" },
       { id: "球持ち〇", blue: "球持ち〇", gold: "ディレイドアーム" }
     ],
-    "4星 / ★4": [
-      { id: "緩急〇", blue: "緩急〇", gold: "変幻自在" },
-      { id: "キレ〇", blue: "キレ〇", gold: "驚異の切れ味" },
-      { id: "クロスファイヤー", blue: "クロスファイヤー", gold: "クロスキャノン" },
+    "★4": [
       { id: "根性〇", blue: "根性〇", gold: "ド根性" },
-      { id: "ジャイロボール", blue: "ジャイロボール", gold: "ハイスピンジャイロ" },
       { id: "尻上がり", blue: "尻上がり", gold: "終盤力" },
       { id: "対強打者〇", blue: "対強打者〇", gold: "主砲キラー" },
+      { id: "キレ〇", blue: "キレ〇", gold: "驚異の切れ味" },
+      { id: "緩急〇", blue: "緩急〇", gold: "変幻自在" },
+      { id: "クロスファイヤー", blue: "クロスファイヤー", gold: "クロスキャノン" },
+      { id: "ジャイロボール", blue: "ジャイロボール", gold: "ハイスピンジャイロ" },
       { id: "立ち上がり〇", blue: "立ち上がり〇", gold: "トップギア" },
       { id: "闘志", blue: "闘志", gold: "闘魂" },
       { id: "投打躍動", blue: "投打躍動", gold: "超投打躍動" },
@@ -2063,27 +2110,27 @@ const NORMAL_DATA = {
       { id: "火消し", blue: "火消し", gold: null },
       { id: "要所〇", blue: "要所〇", gold: null }
     ],
-    "3星 / ★3": [
+    "★3": [
+      { id: "ゴロピッチャー", blue: "ゴロピッチャー", gold: null },
+      { id: "フライボールピッチャー", blue: "フライボールピッチャー", gold: null },
+      { id: "ナチュラルシュート", blue: "ナチュラルシュート", gold: null },
+      { id: "真っスラ", blue: "真っスラ", gold: null },
       { id: "荒れ球", blue: "荒れ球", gold: "暴れ球" },
+      { id: "低め〇", blue: "低め〇", gold: "精密機械" },
+      { id: "ストライク先行", blue: "ストライク先行", gold: null },
       { id: "安全圏◯", blue: "安全圏◯", gold: null },
       { id: "球速安定", blue: "球速安定", gold: null },
       { id: "緊急登板〇", blue: "緊急登板〇", gold: null },
-      { id: "ゴロピッチャー", blue: "ゴロピッチャー", gold: null },
-      { id: "フライボールピッチャー", blue: "フライボールピッチャー", gold: null },
-      { id: "低め〇", blue: "低め〇", gold: "精密機械" },
-      { id: "ストライク先行", blue: "ストライク先行", gold: null },
       { id: "対ランナー〇", blue: "対ランナー〇", gold: null },
-      { id: "内角攻め", blue: "内角攻め", gold: "内角無双" },
-      { id: "ナチュラルシュート", blue: "ナチュラルシュート", gold: null },
-      { id: "真っスラ", blue: "真っスラ", gold: null }
+      { id: "内角攻め", blue: "内角攻め", gold: "内角無双" }
     ],
-    "2星 / ★2": [
-      { id: "回またぎ〇", blue: "回またぎ〇", gold: null },
+    "★2": [
       { id: "勝ち運", blue: "勝ち運", gold: "勝利の星" },
-      { id: "牽制〇", blue: "牽制〇", gold: null },
-      { id: "全開", blue: "全開", gold: "完全燃焼" },
       { id: "打球反応〇", blue: "打球反応〇", gold: null },
       { id: "調子安定(投)", blue: "調子安定(投)", gold: "鉄腕" },
+      { id: "回またぎ〇", blue: "回またぎ〇", gold: null },
+      { id: "牽制〇", blue: "牽制〇", gold: null },
+      { id: "全開", blue: "全開", gold: "完全燃焼" },
       { id: "ポーカーフェイス", blue: "ポーカーフェイス", gold: null },
       { id: "リリース〇", blue: "リリース〇", gold: null }
     ],
@@ -2092,17 +2139,17 @@ const NORMAL_DATA = {
     ]
   },
   fielder: {
-    "6星 / ★6": [
+    "★6": [
       { id: "存在感(野手)", blue: "存在感(野手)", gold: "威圧感(野手)" }
     ],
-    "5星 / ★5": [
-      { id: "アベレージヒッター", blue: "アベレージヒッター", gold: "安打製造機" },
+    "★5": [
       { id: "広角打法", blue: "広角打法", gold: "広角砲" },
-      { id: "ささやき破り", blue: "ささやき破り", gold: null },
+      { id: "プルヒッター", blue: "プルヒッター", gold: "引っ張り屋" },
+      { id: "アベレージヒッター", blue: "アベレージヒッター", gold: "安打製造機" },
       { id: "パワーヒッター", blue: "パワーヒッター", gold: "アーチスト" },
-      { id: "プルヒッター", blue: "プルヒッター", gold: "引っ張り屋" }
+      { id: "ささやき破り", blue: "ささやき破り", gold: null }
     ],
-    "4星 / ★4": [
+    "★4": [
       { id: "アウトコースヒッター", blue: "アウトコースヒッター", gold: "外角必打" },
       { id: "インコースヒッター", blue: "インコースヒッター", gold: "内角必打" },
       { id: "ハイボールヒッター", blue: "ハイボールヒッター", gold: "高球必打" },
@@ -2110,46 +2157,46 @@ const NORMAL_DATA = {
       { id: "秋男", blue: "秋男", gold: null },
       { id: "夏男", blue: "夏男", gold: null },
       { id: "春男", blue: "春男", gold: null },
+      { id: "対エース〇", blue: "対エース〇", gold: "エースキラー" },
+      { id: "チャンスメーカー", blue: "チャンスメーカー", gold: "切り込み隊長" },
+      { id: "バント職人", blue: "バント職人", gold: null },
+      { id: "マルチ弾", blue: "マルチ弾", gold: "おかわり" },
+      { id: "レーザービーム", blue: "レーザービーム", gold: "高速レーザー" },
       { id: "お祭り男", blue: "お祭り男", gold: null },
       { id: "いぶし銀", blue: "いぶし銀", gold: null },
       { id: "かく乱", blue: "かく乱", gold: "トリックスター" },
       { id: "窮地〇", blue: "窮地〇", gold: "ヒートアップ" },
       { id: "守備職人", blue: "守備職人", gold: "魔術師" },
       { id: "初球〇", blue: "初球〇", gold: "一球入魂" },
-      { id: "対エース〇", blue: "対エース〇", gold: "エースキラー" },
-      { id: "チャンスメーカー", blue: "チャンスメーカー", gold: "切り込み隊長" },
-      { id: "バント職人", blue: "バント職人", gold: null },
       { id: "フレーミング◎", blue: "フレーミング◎", gold: null },
-      { id: "マルチ弾", blue: "マルチ弾", gold: "おかわり" },
-      { id: "リベンジ", blue: "リベンジ", gold: "逆襲" },
-      { id: "レーザービーム", blue: "レーザービーム", gold: "高速レーザー" }
+      { id: "リベンジ", blue: "リベンジ", gold: "逆襲" }
     ],
-    "3星 / ★3": [
+    "★3": [
+      { id: "サヨナラ男(安打)", blue: "サヨナラ男(安打)", gold: "伝説のサヨナラ男" },
+      { id: "サヨナラ男(本壘打)", blue: "サヨナラ男(本壘打)", gold: "伝説のサヨナラ男" },
+      { id: "対ストレート〇", blue: "対ストレート〇", gold: "ストレートキラー" },
+      { id: "対変化球〇", blue: "対変化球〇", gold: null },
       { id: "意外性", blue: "意外性", gold: "大番狂わせ" },
       { id: "固め打ち", blue: "固め打ち", gold: "メッタ打ち" },
       { id: "逆境〇", blue: "逆境〇", gold: "火事場の馬鹿力" },
       { id: "カット打ち", blue: "カット打ち", gold: null },
       { id: "決勝打", blue: "決勝打", gold: "渾身の決勝打" },
-      { id: "高速チャージ", blue: "高速チャージ", gold: null },
-      { id: "サヨナラ男(安打)", blue: "サヨナラ男(安打)", gold: "伝説のサヨナラ男" },
-      { id: "サヨナラ男(本壘打)", blue: "サヨナラ男(本壘打)", gold: "伝説のサヨナラ男" },
-      { id: "対ストレート〇", blue: "対ストレート〇", gold: "ストレートキラー" },
-      { id: "対変化球〇", blue: "対変化球〇", gold: null },
       { id: "代打〇", blue: "代打〇", gold: "代打の神様" },
-      { id: "帳尻合わせ", blue: "帳尻合わせ", gold: null },
       { id: "内野安打〇", blue: "内野安打〇", gold: "ロケットスタート" },
       { id: "流し打ち", blue: "流し打ち", gold: "芸術的流し打ち" },
       { id: "粘り打ち", blue: "粘り打ち", gold: null },
-      { id: "ムード〇", blue: "ムード〇", gold: "精神的支柱" },
       { id: "ラインドライブ", blue: "ラインドライブ", gold: null },
-      { id: "満塁男(本壘打)", blue: "満塁男(本壘打)", gold: "恐怖の満塁男" }
+      { id: "満塁男(本壘打)", blue: "満塁男(本壘打)", gold: "恐怖の満塁男" },
+      { id: "高速チャージ", blue: "高速チャージ", gold: null },
+      { id: "帳尻合わせ", blue: "帳尻合わせ", gold: null },
+      { id: "ムード〇", blue: "ムード〇", gold: "精神的支柱" }
     ],
-    "2星 / ★2": [
+    "★2": [
+      { id: "調子安定(野)", blue: "調子安定(野)", gold: null },
+      { id: "満塁男(安打)", blue: "満塁男(安打)", gold: "恐怖の満塁男" },
       { id: "悪球打ち", blue: "悪球打ち", gold: null },
       { id: "ダメ押し", blue: "ダメ押し", gold: null },
-      { id: "調子安定(野)", blue: "調子安定(野)", gold: null },
       { id: "プレッシャーラン", blue: "プレッシャーラン", gold: null },
-      { id: "満塁男(安打)", blue: "満塁男(安打)", gold: "恐怖の満塁男" },
       { id: "ホーム突入", blue: "ホーム突入", gold: "重戦車" },
       { id: "ホーム死守", blue: "ホーム死守", gold: "鉄の壁" },
       { id: "ヘッドスライディング", blue: "ヘッドスライディング", gold: "気迫ヘッド" },
@@ -2173,9 +2220,9 @@ const NORMAL_DATA = {
       { id: "慎重盗塁", blue: "慎重盗塁", gold: null },
       { id: "チームプレイ〇", blue: "チームプレイ〇", gold: null },
       { id: "チームプレイ×", blue: "チームプレイ×", gold: null },
-      { id: "国際大会〇", blue: "国際大会〇", gold: null },
       { id: "人気者", blue: "人気者", gold: null },
-      { id: "選球眼", blue: "選球眼", gold: null }
+      { id: "選球眼", blue: "選球眼", gold: null },
+      { id: "国際大会〇", blue: "国際大会〇", gold: null }
     ]
   }
 };
@@ -2653,9 +2700,13 @@ function renderCamp() {
         : `<span class="unacq-badge all-done">全習得 / 完了</span>`;
 
       html += `<div class="${cardCls}">`;
+      const imgPath = `images/${encodeURIComponent(card.name)}.png`;
       html += `
         <div class="camp-card-header">
-          <div class="camp-card-title">${card.name}</div>
+          <div class="camp-title-wrap">
+            <img class="camp-card-img" src="${imgPath}" alt="${card.name}" onerror="this.style.display='none'" />
+            <div class="camp-card-title">${card.name}</div>
+          </div>
           <div class="camp-unacquired-stats">${statsHtml}</div>
         </div>
       `;
