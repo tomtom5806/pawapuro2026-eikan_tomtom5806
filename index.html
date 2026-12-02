@@ -374,7 +374,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
     gap: 9px;
-    align-items: start;
+    align-items: stretch;
   }
   .skill-card {
     background: var(--panel-2);
@@ -386,6 +386,7 @@
     justify-content: flex-start;
     gap: 8px;
     min-height: 74px;
+    height: 100%;
     transition: all 0.15s;
   }
   .skill-card.is-blue { background: var(--blue-bg); border-color: var(--blue-border); color: #fff; }
@@ -415,11 +416,20 @@
   .card-bottom {
     display: flex;
     flex-wrap: nowrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
     width: 100%;
     margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.28);
+  }
+  .skill-card.is-gold .card-bottom {
+    border-top-color: rgba(17, 24, 39, 0.22);
+  }
+  .skill-card.is-blue .card-bottom,
+  .skill-card.is-reserved .card-bottom {
+    border-top-color: rgba(255, 255, 255, 0.28);
   }
   .tags-inline {
     display: flex;
@@ -427,24 +437,12 @@
     align-items: center;
     gap: 4px;
     min-height: 20px;
-  }
-  .tags-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-    padding-top: 6px;
-    border-top: 1px dashed rgba(148, 163, 184, 0.25);
-  }
-  .skill-card.is-gold .tags-footer {
-    border-top-color: rgba(17, 24, 39, 0.2);
-  }
-  .skill-card.is-blue .tags-footer,
-  .skill-card.is-reserved .tags-footer {
-    border-top-color: rgba(255, 255, 255, 0.25);
+    flex: 1 1 auto;
   }
   .card-bottom .reserve-btn {
     margin-left: auto;
+    align-self: flex-end;
+    flex-shrink: 0;
   }
 
   /* 比賽中取得條件區塊（加在卡片最下方） */
@@ -1105,9 +1103,21 @@
       line-height: 1.25;
     }
     .card-bottom {
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 5px;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .card-bottom .tags-inline {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .card-bottom .reserve-btn {
+      margin-left: auto;
+      align-self: flex-end;
+      flex-shrink: 0;
+      padding: 3px 5px;
+      font-size: 0.72rem;
     }
     .tags-wrap {
       flex: 1 1 100%;
@@ -2867,18 +2877,15 @@ function renderOverview() {
       }
 
       const resAct = res ? " active" : "";
-      const tagsHtml = renderTags(item.id, item.gold);
-      const hasTags = tagsHtml.includes("tag-badge");
-      const footerTagsBlock = hasTags ? `<div class="tags-footer">${tagsHtml}</div>` : "";
 
       html += `
         <div class="${cardCls}">
           <div class="card-top">${topBtns}</div>
           ${renderMatchCondition(item.id, false)}
           <div class="card-bottom">
+            ${renderTags(item.id, item.gold)}
             <button class="reserve-btn${resAct}" onclick="toggleReserve('${item.id}')">保留 / 温存</button>
           </div>
-          ${footerTagsBlock}
         </div>
       `;
     });
