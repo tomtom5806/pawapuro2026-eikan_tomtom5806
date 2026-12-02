@@ -745,6 +745,29 @@
     color: #cbd5e1;
     font-size: 0.82rem;
   }
+  /* 使用說明內嵌迷你按鍵圖案 */
+  .guide-key {
+    display: inline-block;
+    padding: 1px 7px;
+    margin: 0 2px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.35;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+  .gk-blue { background: #dbeafe; border: 1px solid #60a5fa; color: #1e3a8a; }
+  .gk-gold { background: #fef08a; border: 1px solid #ca8a04; color: #111827; }
+  .gk-purple { background: #ede9fe; border: 1px solid #8b5cf6; color: #4c1d95; }
+  .gk-cand { background: #38bdf8; border: 1px solid #bae6fd; color: #0f172a; }
+  .gk-excl { background: #f59e0b; border: 1px solid #fde68a; color: #111827; }
+  .gk-done { background: #064e3b; border: 1px solid #34d399; color: #a7f3d0; }
+  .gk-backup { background: #1e293b; border: 1px solid #3b82f6; color: #93c5fd; }
+  .gk-reset { background: #334155; border: 1px solid #64748b; color: #f8fafc; }
+  .gk-conflict { background: #991b1b; border: 1px solid #f87171; color: #fecaca; }
+  .gk-select { background: #1e293b; border: 1px solid #60a5fa; color: #fcd34d; }
+
   /* 特殊事件三欄瀑布流並排區塊（自動填滿第 2、3 欄下方空白） */
   .event-grid {
     display: grid;
@@ -868,10 +891,28 @@
 
   /* ===== 字體放大＆訓練牌圖片樣式 ===== */
   .sub-title { font-size: 1.15rem; }
-  .skill-name-wrap { font-size: 1.08rem; }
+  .skill-name-wrap {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 1.08rem;
+    min-height: 32px;
+  }
+  .skill-name-wrap > span:first-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .skill-name-wrap .tags-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
   .grade-grid { width: 266px; gap: 5px; }
   .grade-btn { font-size: 1rem; padding: 6px 0; }
-  .tiered-row { grid-template-columns: minmax(225px, 285px) 266px minmax(185px, 220px) 86px; }
+  .tiered-row { grid-template-columns: minmax(340px, 1.35fr) 266px minmax(185px, 220px) 86px; min-width: 880px; }
   .tiered-row > .gold-btn { font-size: 1rem; padding: 6px 10px; }
   .card-top .blue-btn,
   .card-top .gold-btn { font-size: 0.96rem; padding: 6px 9px; }
@@ -1047,7 +1088,19 @@
       flex: 1 1 100%;
       min-width: 0;
       font-size: 0.98rem;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+    }
+    .skill-name-wrap > span:first-child {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .skill-name-wrap .tags-inline {
       flex-wrap: wrap;
+      gap: 3px;
     }
     .tiered-row > .gold-btn {
       order: 1;
@@ -1223,46 +1276,46 @@
     <div class="guide-content">
       <!-- 1. 上方：全特能一圖流 -->
       <div class="guide-col">
-        <div class="guide-col-title">上方：全特能一圖流 ／ 上段：全特能一覧</div>
+        <div class="guide-col-title">① 全特能一圖流 ／ 全特能一覧</div>
         <ul class="guide-list">
-          <li>學到藍特按藍特，學到金特按金特（階梯特能點到 A 也算藍特）；分頁右邊會自動統計已學數量。</li>
-          <li>打算靠書或事件學、不想在特訓／合宿誤學的按右下角「保留」。</li>
-          <li>相衝特能會自動亮紅底提醒；比賽取得條件與事件／MVP 取得管道標籤直接寫在卡片下方。</li>
-          <li>右上角可「匯出／匯入」備份代碼換裝置還原，或點「重置紀錄」清空。</li>
+          <li>學到就點<span class="guide-key gk-blue">藍特</span>或<span class="guide-key gk-gold">金特</span>（階梯點到<span class="guide-key gk-blue">A</span>即算藍特），右上自動統計總數。</li>
+          <li>留給書本或事件學 ➔ 點右下<span class="guide-key gk-purple">保留 / 温存</span>防誤學。</li>
+          <li>亮<span class="guide-key gk-conflict">紅底</span>＝會覆蓋已學相衝特能；卡片最下方附比賽條件與取得管道標籤。</li>
+          <li>右上<span class="guide-key gk-backup">匯出</span><span class="guide-key gk-backup">匯入</span>可跨裝置備份，點<span class="guide-key gk-reset">重置紀錄</span>清空。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>青特を覚えたら青特、金特なら金特をタップ（段階式はA到達で青特集計）。タブ横で習得数を自動カウント。</li>
-          <li>本やイベントで取得予定で、特訓・合宿で誤って取りたくない特能は右下の「温存」をタップ。</li>
-          <li>競合特能は自動で赤く点灯。試合条件やイベント・MVPの取得経路タグはカード下部に記載しています。</li>
-          <li>右上の「出力／読込」でバックアップコードを保存・復元、「記録リセット」で初期化できます。</li>
+          <li>習得したら<span class="guide-key gk-blue">青特</span>・<span class="guide-key gk-gold">金特</span>をタップ（段階式は<span class="guide-key gk-blue">A</span>で青特集計）。</li>
+          <li>本・イベントで取る予定 ➔ 右下の<span class="guide-key gk-purple">保留 / 温存</span>をタップ。</li>
+          <li><span class="guide-key gk-conflict">赤背景</span>＝習得で既存特能を上書き。試合条件・取得タグはカード下部に記載。</li>
+          <li>右上の<span class="guide-key gk-backup">出力</span><span class="guide-key gk-backup">読込</span>でデータ移行、<span class="guide-key gk-reset">記録リセット</span>で初期化。</li>
         </ul>
       </div>
 
       <!-- 2. 中間：合宿訓練牌 -->
       <div class="guide-col">
-        <div class="guide-col-title">中間：合宿訓練牌 ／ 中段：合宿カード</div>
+        <div class="guide-col-title">② 合宿訓練牌 ／ 合宿カード</div>
         <ul class="guide-list">
-          <li>合宿學到了直接點牌裡的特能，上方一圖流與下方事件會同步亮起。</li>
-          <li>每張牌左下角會自動算「未習得」總數（紅色相衝與紫色保留未取得也會計入）。</li>
-          <li>想帶進合宿的按「帶入」（亮藍框），不想帶的按「不帶」（亮橘框）；全學滿（含相衝鎖死）會自動變虛線灰階並蓋上「已學滿」印章，標題旁可一鍵篩選牌組。</li>
+          <li>直接點牌內特能，上下區塊即時同步亮燈。</li>
+          <li>左下自動統計「未習得」數量（含<span class="guide-key gk-conflict">相衝</span>與<span class="guide-key gk-purple">保留</span>）。</li>
+          <li>要帶進合宿按<span class="guide-key gk-cand">帶入</span>，不帶按<span class="guide-key gk-excl">不帶</span>；全學滿自動蓋上<span class="guide-key gk-done">✓ 已學滿</span>印章，標題旁可一鍵篩選。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>合宿で覚えたらカード内の特能をタップすると上の一覧・下のイベントも連動して光ります。</li>
-          <li>カード左下に「未習得」の総数を自動カウント（競合の赤・温存の紫も未習得として集計）。</li>
-          <li>持ち込みたいカードは「持ち込み」（青枠）、見送るカードは「見送り」（橙枠）をタップ。全習得（競合含む）で破線グレー＋「完了」スタンプに自動変化し、上部ボタンで絞り込みも可能です。</li>
+          <li>カード内の特能をタップすると上下の一覧も即連動。</li>
+          <li>左下に「未習得」数を自動集計（<span class="guide-key gk-conflict">競合</span>・<span class="guide-key gk-purple">温存</span>も未習得扱い）。</li>
+          <li>持ち込むなら<span class="guide-key gk-cand">持ち込み</span>、見送るなら<span class="guide-key gk-excl">見送り</span>。全習得で<span class="guide-key gk-done">✓ 完了</span>印が付き、上部で絞り込み可能。</li>
         </ul>
       </div>
 
       <!-- 3. 下方：特殊事件＆效果字典 -->
       <div class="guide-col">
-        <div class="guide-col-title">下方：特殊事件＆效果字典 ／ 下段：特殊イベント＆効果辞書</div>
+        <div class="guide-col-title">③ 特殊事件＆字典 ／ イベント＆辞書</div>
         <ul class="guide-list">
-          <li>點開「特殊事件特能取得一圖流」可查各類藍格事件、白格優勝旗／河川敷與 8/27 代表戰 MVP 條件；裡面的藍特與代表戰金特按鈕皆可點擊連動，整張事件全學滿同樣會蓋上「已學滿」印章。</li>
-          <li>最下方「特能效果查詢字典」可依分類查詢各特能的實際數值效果，階梯特能可用下拉選單切換等級。</li>
+          <li>收錄藍／白格事件與 8/27 代表戰 MVP 條件；點<span class="guide-key gk-blue">藍特</span>與代表戰<span class="guide-key gk-gold">金特</span>一樣雙向連動，全學滿自動蓋<span class="guide-key gk-done">✓ 已學滿</span>。</li>
+          <li>最下方字典可查數值效果，階梯特能可用<span class="guide-key gk-select">等級選單 ▼</span>切換。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>「特殊イベント特能一覧」で各種青マス・白マス・8/27代表戦MVPの条件を確認でき、青特や代表戦金特ボタンもタップで連動。カード内の特能を全て覚えると自動で「完了」スタンプが付きます。</li>
-          <li>一番下の「特殊能力効果辞書」で各特能の具体的な効果数値を調べられ、段階式はプルダウンで等級切替が可能です。</li>
+          <li>青・白マス＆8/27代表戦MVP条件を収録。<span class="guide-key gk-blue">青特</span>・代表戦<span class="guide-key gk-gold">金特</span>も連動し、全習得で<span class="guide-key gk-done">✓ 完了</span>印が点灯。</li>
+          <li>最下部の辞書で詳細効果を確認可能。段階式は<span class="guide-key gk-select">等級プルダウン ▼</span>で切替。</li>
         </ul>
       </div>
     </div>
