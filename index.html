@@ -1132,8 +1132,8 @@
             <tr><td>★2</td><td>60%</td><td>17%</td></tr>
             <tr><td>★3</td><td>50%</td><td>14%</td></tr>
             <tr><td>★4</td><td>40%</td><td>11%</td></tr>
-            <tr><td>★5</td><td>30%</td><td>8%</td></tr>
-            <tr><td>★6</td><td>20%</td><td>5%</td></tr>
+            <tr><td>★5 <span style="font-size:0.74rem; color:#fcd34d;">(5星S)</span></td><td>30%</td><td>8%</td></tr>
+            <tr><td>★6 <span style="font-size:0.74rem; color:#fcd34d;">(5星SS)</span></td><td>20%</td><td>5%</td></tr>
           </tbody>
         </table>
       </div>
@@ -2357,7 +2357,7 @@ const NORMAL_DATA = {
       { id: "春男", blue: "春男", gold: null },
       { id: "対エース〇", blue: "対エース〇", gold: "エースキラー" },
       { id: "チャンスメーカー", blue: "チャンスメーカー", gold: "切り込み隊長" },
-      { id: "バント職人", blue: "バント職人", gold: null },
+      { id: "バント職人", blue: "バント〇", blue2: "バント職人", gold: null },
       { id: "マルチ弾", blue: "マルチ弾", gold: "おかわり" },
       { id: "レーザービーム", blue: "レーザービーム", gold: "高速レーザー" },
       { id: "お祭り男", blue: "お祭り男", gold: null },
@@ -2366,7 +2366,7 @@ const NORMAL_DATA = {
       { id: "窮地〇", blue: "窮地〇", gold: "ヒートアップ" },
       { id: "守備職人", blue: "守備職人", gold: "魔術師" },
       { id: "初球〇", blue: "初球〇", gold: "一球入魂" },
-      { id: "フレーミング◎", blue: "フレーミング◎", gold: null },
+      { id: "フレーミング◎", blue: "フレーミング○", blue2: "フレーミング◎", gold: null },
       { id: "リベンジ", blue: "リベンジ", gold: "逆襲" }
     ],
     "★3": [
@@ -2430,15 +2430,15 @@ const CAMP_DATA = [
     cards: [
       { name: "フォームチェック(球速)", stars: { "5星": ["キャッチャー+1", "球持ち〇"], "4星": ["緩急〇"] } },
       { name: "投げ込み", stars: { "6星": ["キャッチャー+2"], "5星": ["球持ち〇"], "4星": ["緩急〇"] } },
-      { name: "球速測定", stars: { "6星": ["存在感(投手)"], "5星": ["奪三振", "重い球", "ノビ+2"], "4星": ["ノビ+1", "ジャイロボール"], "3星": ["球速安定", "フライボールピッチャー"] } },
+      { name: "球速測定", stars: { "5星": ["ノビ+2", "重い球", "奪三振"], "4星": ["存在感(投手)"], "3星": ["ノビ+1", "ジャイロボール", "球速安定", "フライボールピッチャー"] } },
       { name: "マッスラー", stars: { "6星": ["威圧感(投手)"], "5星": ["奪三振", "重い球", "ノビ+2"], "4星": ["投打躍動", "レーザービーム", "ノビ+1", "ジャイロボール"], "3星": ["球速安定", "荒れ球", "フライボールピッチャー"] } }
     ]
   },
   {
     attr: "コントロール",
     cards: [
-      { name: "フォームチェック(制球)", stars: { "5星": ["キャッチャー+1"], "4星": ["フレーミング◎", "クロスファイヤー"], "3星": ["対左打者+1", "安全圏◯", "ゴロピッチャー"] } },
-      { name: "コース投げ込み", stars: { "6星": ["キャッチャー+2"], "4星": ["フレーミング◎", "クロスファイヤー"], "3星": ["対左打者+1", "安全圏◯"] } },
+      { name: "フォームチェック(制球)", stars: { "4星": ["キャッチャー+1"], "3星": ["フレーミング○"], "2星": ["対左打者+1", "クロスファイヤー", "ゴロピッチャー", "安全圏◯"] } },
+      { name: "コース投げ込み", stars: { "5星": ["キャッチャー+2"], "3星": ["フレーミング○"], "2星": ["対左打者+1", "クロスファイヤー", "安全圏◯"] } },
       { name: "的当て", stars: { "4星": ["フレーミング◎", "逃げ球"], "3星": ["対左打者+1", "低め〇", "内角攻め", "ストライク先行"] } },
       { name: "コース的当て", stars: { "4星": ["フレーミング◎", "逃げ球", "要所〇"], "3星": ["対左打者+1", "低め〇", "内角攻め", "ストライク先行"] } }
     ]
@@ -2466,7 +2466,7 @@ const CAMP_DATA = [
     cards: [
       { name: "素振り", stars: { "4星": ["対左投手+1"], "3星": ["満塁男(安打)", "粘り打ち", "流し打ち", "固め打ち", "サヨナラ男(安打)", "対変化球〇", "カット打ち", "帳尻合わせ"] } },
       { name: "ミートバッティング", stars: { "4星": ["いぶし銀", "対左投手+1"], "3星": ["満塁男(安打)", "粘り打ち", "流し打ち", "固め打ち", "サヨナラ男(安打)", "対変化球〇", "カット打ち", "帳尻合わせ", "ラインドライブ"] } },
-      { name: "ティーバッティング", stars: { "6星": ["存在感(野手)"], "5星": ["対左投手+2", "広角打法", "アベレージヒッター"], "4星": ["初球〇", "ローボールヒッター", "ハイボールヒッター", "インコースヒッター", "いぶし銀", "アウトコースヒッター"], "3星": ["決勝打", "対変化球〇", "ラインドライブ", "カット打ち"] } },
+      { name: "ティーバッティング", stars: { "5星": ["対左投手+2", "広角打法", "アベレージヒッター"], "4星": ["存在感(野手)", "アウトコースヒッター", "インコースヒッター", "ハイボールヒッター", "ローボールヒッター", "初球〇", "いぶし銀"], "3星": ["対変化球〇", "カット打ち", "ラインドライブ", "決勝打"] } },
       { name: "マシン打撃", stars: { "6星": ["威圧感(野手)"], "5星": ["対左投手+2", "広角打法", "アベレージヒッター"], "4星": ["初球〇", "投打躍動", "ローボールヒッター", "ハイボールヒッター", "インコースヒッター", "アウトコースヒッター"], "3星": ["決勝打", "対変化球〇", "ラインドライブ", "カット打ち"] } }
     ]
   },
@@ -2475,7 +2475,7 @@ const CAMP_DATA = [
     cards: [
       { name: "腕立て・腹筋", stars: { "5星": ["プルヒッター"], "4星": ["窮地〇"], "3星": ["満塁男(本壘打)", "ラインドライブ", "サヨナラ男(本壘打)", "ケガしにくさ+1"] } },
       { name: "指立て伏せ", stars: { "5星": ["プルヒッター"], "4星": ["窮地〇"], "3星": ["満塁男(本壘打)", "ラインドライブ", "サヨナラ男(本壘打)", "ケガしにくさ+1"] } },
-      { name: "ダンベル", stars: { "6星": ["存在感(野手)"], "5星": ["重い球", "広角打法", "パワーヒッター"], "4星": ["ローボールヒッター", "マルチ弾", "ハイボールヒッター", "ケガしにくさ+2"], "3星": ["荒れ球", "対ストレート〇", "ラインドライブ"], "2星": ["ホーム突入"] } },
+      { name: "ダンベル", stars: { "5星": ["パワーヒッター", "広角打法", "重い球"], "4星": ["存在感(野手)", "ハイボールヒッター", "ローボールヒッター", "マルチ弾"], "3星": ["ケガしにくさ+2", "対ストレート〇", "ラインドライブ", "荒れ球"], "2星": ["ホーム突入"] } },
       { name: "ベンチプレス", stars: { "6星": ["威圧感(野手)"], "5星": ["広角打法", "パワーヒッター"], "4星": ["投打躍動", "ローボールヒッター", "マルチ弾", "ハイボールヒッター", "ケガしにくさ+2"], "3星": ["荒れ球", "対ストレート〇", "ラインドライブ"], "2星": ["ホーム突入"] } }
     ]
   },
@@ -2521,7 +2521,7 @@ const CAMP_DATA = [
       { name: "特打", stars: { "5星": ["広角打法", "プルヒッター", "パワーヒッター", "アベレージヒッター"], "4星": ["窮地〇", "ローボールヒッター", "ハイボールヒッター", "インコースヒッター", "アウトコースヒッター", "マルチ弾", "リベンジ"], "3星": ["粘り打ち", "流し打ち", "決勝打", "対変化球〇", "ラインドライブ", "カット打ち"], "2星": ["ダメ押し"] } },
       { name: "特守", stars: { "6星": ["キャッチャー+2"], "5星": ["キャッチャー+1"], "4星": ["守備職人", "レーザービーム"], "3星": ["高速チャージ", "内角攻め"], "2星": ["牽制〇", "打球反応〇", "リリース〇"] } },
       { name: "総合練習", stars: { "6星": ["キャッチャー+2"], "5星": ["キャッチャー+1"], "4星": ["対強打者〇", "対エース〇"], "3星": ["決勝打"], "2星": ["牽制〇", "ホーム死守", "クイック+1", "プレッシャーラン"] } },
-      { name: "バント練習", stars: { "4星": ["バント職人"], "3星": ["高速チャージ", "対ランナー〇"], "2星": ["牽制〇", "打球反応〇", "クイック+1"] } },
+      { name: "バント練習", stars: { "4星": ["バント職人", "高速チャージ"], "3星": ["バント〇"], "2星": ["クイック+1", "打球反応〇", "牽制〇", "対ランナー〇"] } },
       { name: "ストレッチ", stars: { "4星": ["ケガしにくさ+2"], "3星": ["回復+2", "ケガしにくさ+1"], "2星": ["回復+1"] } }
     ]
   }
@@ -2589,7 +2589,7 @@ function switchTab(tab) {
 }
 
 function isAcquiredAny(id) {
-  if (state.acquired[id] === "blue" || state.acquired[id] === "gold") return true;
+  if (state.acquired[id] === "blue" || state.acquired[id] === "blue2" || state.acquired[id] === "gold") return true;
   if (state.grades[id] !== undefined && state.grades[id] === 6) return true;
   return false;
 }
@@ -2625,6 +2625,16 @@ function toggleBlue(id) {
     delete state.acquired[id];
   } else {
     state.acquired[id] = "blue";
+    delete state.reserved[id];
+  }
+  saveState();
+  render();
+}
+function toggleBlue2(id) {
+  if (state.acquired[id] === "blue2") {
+    delete state.acquired[id];
+  } else {
+    state.acquired[id] = "blue2";
     delete state.reserved[id];
   }
   saveState();
@@ -2757,16 +2767,20 @@ function renderOverview() {
       const res = !!state.reserved[item.id];
       const conf = hasConflict(item.id);
 
-      let cardCls = "skill-card";
-      if (acq === "gold") cardCls += " is-gold";
-      else if (acq === "blue") cardCls += " is-blue";
-      else if (conf) cardCls += " is-conflict";
-      else if (res) cardCls += " is-reserved";
+   let cardCls = "skill-card";
+   if (acq === "gold") cardCls += " is-gold";
+   else if (acq === "blue" || acq === "blue2") cardCls += " is-blue";
+   else if (conf) cardCls += " is-conflict";
+   else if (res) cardCls += " is-reserved";
 
       let topBtns = "";
       if (item.blue) {
-        const bAct = acq === "blue" ? " active" : "";
+        const bAct = (acq === "blue" || acq === "blue2") ? " active" : "";
         topBtns += `<button class="blue-btn${bAct}" title="${item.blue}" onclick="toggleBlue('${item.id}')">${item.blue}</button>`;
+      }
+      if (item.blue2) {
+        const b2Act = acq === "blue2" ? " active" : "";
+        topBtns += `<button class="blue-btn${b2Act}" title="${item.blue2}" onclick="toggleBlue2('${item.id}')">${item.blue2}</button>`;
       }
       if (item.gold) {
         const gAct = acq === "gold" ? " active" : "";
@@ -2801,6 +2815,10 @@ function parseCampSkill(raw) {
 function findNormalIdByCampName(name) {
   if (name === "威圧感(投手)") return { id: "存在感(投手)", isGoldCard: true };
   if (name === "威圧感(野手)") return { id: "存在感(野手)", isGoldCard: true };
+  if (name === "バント〇" || name === "バント○") return { id: "バント職人", isGoldCard: false, isUpperBlue: false };
+  if (name === "バント職人") return { id: "バント職人", isGoldCard: false, isUpperBlue: true };
+  if (name === "フレーミング○" || name === "フレーミング〇") return { id: "フレーミング◎", isGoldCard: false, isUpperBlue: false };
+  if (name === "フレーミング◎") return { id: "フレーミング◎", isGoldCard: false, isUpperBlue: true };
   return { id: name, isGoldCard: false };
 }
 
@@ -2814,13 +2832,17 @@ function isCampSkillUnacquired(raw) {
     return true;
   } else {
     const mapped = findNormalIdByCampName(raw);
+    const acq = state.acquired[mapped.id];
     if (mapped.isGoldCard) {
-      return state.acquired[mapped.id] !== "gold";
+      return acq !== "gold";
+    } else if (mapped.isUpperBlue) {
+      return acq !== "blue2" && acq !== "gold";
     } else {
       return !isAcquiredAny(mapped.id);
     }
   }
 }
+
 // 判斷合宿牌中的單一特能是否「已達標（已習得 OR 因相衝無法學習）」
 function isCampSkillResolved(raw) {
   const parsed = parseCampSkill(raw);
@@ -2831,8 +2853,11 @@ function isCampSkillResolved(raw) {
     return hasConflict(id);
   } else {
     const mapped = findNormalIdByCampName(raw);
+    const acq = state.acquired[mapped.id];
     if (mapped.isGoldCard) {
-      return state.acquired[mapped.id] === "gold";
+      return acq === "gold";
+    } else if (mapped.isUpperBlue) {
+      return acq === "blue2" || acq === "gold" || hasConflict(mapped.id);
     } else {
       return isAcquiredAny(mapped.id) || hasConflict(mapped.id);
     }
@@ -2842,28 +2867,25 @@ function handleCampClick(raw) {
   const parsed = parseCampSkill(raw);
   if (parsed.isTiered) {
     const id = parsed.baseId;
+    const step = parsed.delta || 1;
+    const cur = state.grades[id] ?? 0;
     if (state.acquired[id] === "gold") {
       delete state.acquired[id];
       state.grades[id] = 0;
+    } else if (cur < 6) {
+      state.grades[id] = Math.min(6, cur + step);
     } else {
-      const cur = state.grades[id] ?? 0;
-      if (cur >= 6) {
-        state.grades[id] = 0;
-      } else {
-        state.grades[id] = Math.min(6, cur + parsed.step);
-        if (state.grades[id] === 6) {
-          delete state.reserved[id];
-        }
-      }
+      state.grades[id] = 0;
     }
+    if (state.grades[id] === 6) delete state.reserved[id];
   } else {
     const mapped = findNormalIdByCampName(raw);
-    if (mapped.isGoldCard) {
-      toggleGold(mapped.id);
-      return;
+    const targetVal = mapped.isGoldCard ? "gold" : (mapped.isUpperBlue ? "blue2" : "blue");
+    if (state.acquired[mapped.id] === targetVal) {
+      delete state.acquired[mapped.id];
     } else {
-      toggleBlue(mapped.id);
-      return;
+      state.acquired[mapped.id] = targetVal;
+      delete state.reserved[mapped.id];
     }
   }
   saveState();
@@ -2941,7 +2963,8 @@ function renderCamp() {
               if (acq === "gold") pillCls += " is-blue";
               else if (res) pillCls += " is-reserved";
             } else {
-              if (acq === "gold" || acq === "blue") pillCls += " is-blue";
+              const isLit = mapped.isUpperBlue ? (acq === "blue2" || acq === "gold") : (acq === "blue" || acq === "blue2" || acq === "gold");
+              if (isLit) pillCls += " is-blue";
               else if (conf) pillCls += " is-conflict";
               else if (res) pillCls += " is-reserved";
             }
@@ -3033,7 +3056,7 @@ const EVENT_DATA = [
         sub: "【平衡重視型】バランス重視タイプ",
         groups: [
           { label: "投手 (10%)", skills: ["対ピンチ+1", "対左打者+1", "低め〇", "リリース〇"] },
-          { label: "野手 (10%)", skills: ["チャンス+1", "対左投手+1", "守備職人", "バント+1"] }
+          { label: "野手 (10%)", skills: ["チャンス+1", "対左投手+1", "守備職人", "バント〇", "バント職人"] }
         ]
       },
       {
@@ -3045,7 +3068,7 @@ const EVENT_DATA = [
       {
         sub: "【機動力重視型】機動力重視タイプ",
         groups: [
-          { label: "特能 (10%)", skills: ["盗塁+1", "走塁+1", "内野安打〇", "バント+1", "ヘッドスライディング", "ホーム突入", "プレッシャーラン", "かく乱"] }
+          { label: "特能 (10%)", skills: ["盗塁+1", "走塁+1", "内野安打〇", "バント〇", "バント職人", "ヘッドスライディング", "ホーム突入", "プレッシャーラン", "かく乱"] }
         ]
       },
       {
@@ -3104,7 +3127,8 @@ function renderCampSkillBtn(raw) {
       if (acq === "gold") pillCls += " is-blue";
       else if (res) pillCls += " is-reserved";
     } else {
-      if (acq === "gold" || acq === "blue") pillCls += " is-blue";
+      const isLit = mapped.isUpperBlue ? (acq === "blue2" || acq === "gold") : (acq === "blue" || acq === "blue2" || acq === "gold");
+      if (isLit) pillCls += " is-blue";
       else if (conf) pillCls += " is-conflict";
       else if (res) pillCls += " is-reserved";
     }
