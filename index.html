@@ -2566,6 +2566,44 @@ const NORMAL_DATA = {
     ]
   }
 };
+// ===== 自動將相衝同組排在一起，並集中有/無比賽條件卡片以縮短總覽垂直高度 =====
+(function optimizeNormalDataLayout() {
+  Object.keys(NORMAL_DATA).forEach(tab => {
+    Object.keys(NORMAL_DATA[tab]).forEach(star => {
+      const list = NORMAL_DATA[tab][star];
+      const visited = new Set();
+      const conflictPairs = [];
+      const singles = [];
+
+      list.forEach(item => {
+        if (visited.has(item.id)) return;
+        const group = CONFLICT_GROUPS.find(g => g.includes(item.id));
+        if (group) {
+          const mates = list.filter(x => group.includes(x.id) && !visited.has(x.id));
+          mates.forEach(m => visited.add(m.id));
+          if (mates.length > 1) {
+            conflictPairs.push(mates);
+            return;
+          }
+        }
+        visited.add(item.id);
+        singles.push(item);
+      });
+
+      // 相衝同組排最前（有條件的相衝組優先），接著集中「有比賽條件」卡片，最後集中「無比賽條件」卡片
+      conflictPairs.sort((a, b) => {
+        const aCond = a.some(x => !!MATCH_CONDITIONS[x.id]) ? 0 : 1;
+        const bCond = b.some(x => !!MATCH_CONDITIONS[x.id]) ? 0 : 1;
+        return aCond - bCond;
+      });
+      const withCond = singles.filter(x => !!MATCH_CONDITIONS[x.id]);
+      const noCond = singles.filter(x => !MATCH_CONDITIONS[x.id]);
+
+      NORMAL_DATA[tab][star] = [...conflictPairs.flat(), ...withCond, ...noCond];
+    });
+  });
+})();
+
 const CAMP_DATA = [
   {
     attr: "球速",
