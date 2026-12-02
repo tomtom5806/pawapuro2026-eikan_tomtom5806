@@ -2867,7 +2867,7 @@ function handleCampClick(raw) {
   const parsed = parseCampSkill(raw);
   if (parsed.isTiered) {
     const id = parsed.baseId;
-    const step = parsed.delta || 1;
+    const step = parsed.step || 1;
     const cur = state.grades[id] ?? 0;
     if (state.acquired[id] === "gold") {
       delete state.acquired[id];
@@ -3180,24 +3180,24 @@ function renderStats() {
   let blueCount = 0;
   let goldCount = 0;
 
-  // 計算階梯式特能（等級 > G 算藍特，金特算金特）
+  // 計算階梯式特能（點亮金特算金特，等級達 A [索引6] 才算藍特）
   if (typeof TIERED_DATA !== "undefined") {
     Object.values(TIERED_DATA).flat().forEach(item => {
       if (state.acquired[item.id] === "gold") {
         goldCount++;
-      } else if ((state.grades[item.id] ?? 0) > 0) {
+      } else if ((state.grades[item.id] ?? 0) === 6) {
         blueCount++;
       }
     });
   }
 
-  // 計算普通特能與獨立金特
+  // 計算普通特能（含 blue2 進階藍特）與獨立金特
   if (typeof NORMAL_DATA !== "undefined") {
     Object.values(NORMAL_DATA).forEach(tabObj => {
       Object.values(tabObj).flat().forEach(item => {
         const acq = state.acquired[item.id];
         if (acq === "gold") goldCount++;
-        else if (acq === "blue") blueCount++;
+        else if (acq === "blue" || acq === "blue2") blueCount++;
       });
     });
   }
