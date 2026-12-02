@@ -791,6 +791,31 @@
   }
   .event-list li { margin-bottom: 3px; }
   .event-list b { color: #93c5fd; }
+  .event-cond-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .event-cond-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #93c5fd;
+  }
+  .event-btn-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .event-note-badge {
+    font-size: 0.78rem;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #1e293b;
+    border: 1px dashed #64748b;
+    color: #cbd5e1;
+  }
+
   /* ===== 字體放大＆訓練牌圖片樣式 ===== */
   .sub-title { font-size: 1.15rem; }
   .skill-name-wrap { font-size: 1.08rem; }
@@ -834,6 +859,77 @@
     color: #93c5fd;
     font-weight: 700;
   }
+  /* ===== 統計膠囊、合宿篩選列、備份按鈕樣式 ===== */
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 5px 10px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .stat-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  .stat-pill.s-blue { background: rgba(37, 99, 235, 0.3); border: 1px solid #60a5fa; color: #93c5fd; }
+  .stat-pill.s-gold { background: rgba(245, 158, 11, 0.25); border: 1px solid #fcd34d; color: #fde047; }
+  .stat-pill.s-total { background: rgba(16, 185, 129, 0.25); border: 1px solid #34d399; color: #6ee7b7; }
+
+  .btn-backup {
+    background: #1e293b;
+    color: #93c5fd;
+    border: 1px solid #3b82f6;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn-backup:hover { background: #1d4ed8; color: #ffffff; }
+
+  .camp-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .camp-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .camp-filter-btn {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .camp-filter-btn:hover { border-color: #93c5fd; color: #ffffff; }
+  .camp-filter-btn.active {
+    background: #2563eb;
+    border-color: #93c5fd;
+    color: #ffffff;
+  }
+
   /* ===== 手機版專屬響應式排版（僅螢幕寬度 <= 768px 生效，電腦版完全不變） ===== */
   @media (max-width: 768px) {
     * { box-sizing: border-box; }
@@ -934,7 +1030,7 @@
       word-break: break-word;
     }
 
-    /* 4. 普通特能雙欄卡片：讓小標籤與預定按鈕自動換行，絕不超出卡片右邊界 */
+    /* 4. 普通特能雙欄卡片：讓小標籤與保留按鈕自動換行，絕不超出卡片右邊界 */
     .card-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
@@ -1011,7 +1107,7 @@
       <div class="legend">
         <span><i class="dot blue"></i>藍特已習得 ／ 青特習得済</span>
         <span><i class="dot gold"></i>金特已習得（覆蓋藍特）／ 金特習得済（青特上書き）</span>
-        <span><i class="dot purple"></i>預定（打算透過書本／事件取得）／ 予定（本・イベントで取得予定）</span>
+        <span><i class="dot purple"></i>保留（打算透過書本／事件取得）／ 温存（本・イベントで取得予定）</span>
         <span><i class="dot conflict"></i>相衝警戒（學習會覆蓋）／ 競合注意（習得で上書き）</span>
       </div>
       <div style="margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(148, 163, 184, 0.28); font-size: 0.78rem; color: #cbd5e1; line-height: 1.5;">
@@ -1049,7 +1145,11 @@
 
       <div class="header-reset-wrap">
         <span class="save-hint">※ 紀錄會保存在瀏覽器中 ／ ブラウザに自動保存</span>
-        <button class="btn-reset" onclick="resetAll()">一鍵重置 ／ リセット</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn-backup" onclick="exportProgress()">匯出 ／ 出力</button>
+          <button class="btn-backup" onclick="importProgress()">匯入 ／ 読込</button>
+          <button class="btn-reset" onclick="resetAll()">重置紀錄 ／ 記録リセット</button>
+        </div>
       </div>
     </div>
   </header>
@@ -1063,16 +1163,16 @@
       <div class="guide-col">
         <div class="guide-col-title">上方：全特能一圖流 ／ 上段：全特能一覧</div>
         <ul class="guide-list">
-          <li>學到藍特按藍特，學到金特按金特（階梯特能點到 A 也算達成）。</li>
-          <li>之後打算靠事件或用書學、不想在特訓／合宿不小心學到的按「預定」。</li>
-          <li>有互斥相衝的特能會自動亮紅色提醒，避免重複學被覆蓋。</li>
-          <li>有比賽中取得條件的特能，條件都直接寫在卡片下面方便對照。</li>
+          <li>學到藍特按藍特，學到金特按金特（階梯特能點到 A 也算達成）；分頁右邊會自動統計已學數量。</li>
+          <li>打算靠書或事件學、不想在特訓／合宿誤學的按「保留」。</li>
+          <li>相衝特能會自動亮紅底提醒；有比賽取得條件的直接寫在卡片下方。</li>
+          <li>右上角可「匯出／匯入」備份代碼換裝置還原，或點「重置紀錄」清空。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>青特を覚えたら青特、金特なら金特をタップ（段階式はA到達でも達成）。</li>
-          <li>後で本やイベントで覚える予定で、特訓や合宿で誤って取りたくない特能は「予定」をタップ。</li>
-          <li>競合する特能は自動で赤くなり、上書き事故を防ぎます。</li>
-          <li>試合中の取得条件がある特能は、カードの下部に条件を記載しています。</li>
+          <li>青特を覚えたら青特、金特なら金特をタップ（段階式はA到達でも達成）。タブ横で習得数を自動集計します。</li>
+          <li>本やイベントで取得予定で、特訓・合宿で誤って取りたくない特能は「温存」をタップ。</li>
+          <li>競合特能は自動で赤く点灯。試合中の取得条件はカード下部に記載しています。</li>
+          <li>右上の「出力／読込」でバックアップコードを保存・復元、「記録リセット」で初期化できます。</li>
         </ul>
       </div>
 
@@ -1080,27 +1180,27 @@
       <div class="guide-col">
         <div class="guide-col-title">中間：合宿訓練牌 ／ 中段：合宿カード</div>
         <ul class="guide-list">
-          <li>合宿學到了直接點牌裡的特能，上面一圖流會跟著亮。</li>
-          <li>每張牌左下角會自動算總共有幾個沒學到的特能（紅色相衝跟紫色預定也會算進去）。</li>
-          <li>可能會想帶進合宿的牌按「備選」（亮藍框），因規劃不想帶但還有未學的按「排除」（亮橘框）；整張牌都學滿（含相衝無法學）會自動變成虛線灰階並蓋上「已學滿」印章。</li>
+          <li>合宿學到了直接點牌裡的特能，上方一圖流與下方事件會同步亮起。</li>
+          <li>每張牌左下角會自動算總共還有幾個沒學（紅色相衝與紫色保留也會計入）。</li>
+          <li>想帶進合宿的按「帶入」（亮藍框），不想帶但還有未學的按「不帶」（亮橘框）；全學滿（含相衝鎖死）會自動變虛線灰階並蓋上「已學滿」印章，標題旁可一鍵篩選牌組。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>合宿で覚えたらカードの特能を直接タップすると上の一覧も連動して光ります。</li>
-          <li>カード左下に未習得の特能総数を自動カウント（競合の赤・予定の紫も未習得として集計）。</li>
-          <li>合宿に持ち込みたいカードは「候補」（青枠）、未習得が残っているが持ち込まないカードは「除外」（橙枠）をタップ。全特能が習得済（競合含む）になると自動で破線・グレー表示になり「完了」スタンプが付きます。</li>
+          <li>合宿で覚えたらカード内の特能をタップすると上の一覧・下のイベントも連動して光ります。</li>
+          <li>カード左下に未習得の総数を自動カウント（競合の赤・温存の紫も未習得として集計）。</li>
+          <li>持ち込みたいカードは「持ち込み」（青枠）、持ち込まないカードは「見送り」（橙枠）をタップ。全習得（競合含む）で破線グレー＋「完了」スタンプに自動変化し、上部ボタンで絞り込みも可能です。</li>
         </ul>
       </div>
 
-      <!-- 3. 下方：特殊事件＆特能效果字典 -->
+      <!-- 3. 下方：特殊事件＆效果字典 -->
       <div class="guide-col">
-        <div class="guide-col-title">下方：特殊事件＆特能效果字典 ／ 下段：特殊イベント＆効果辞書</div>
+        <div class="guide-col-title">下方：特殊事件＆效果字典 ／ 下段：特殊イベント＆効果辞書</div>
         <ul class="guide-list">
-          <li>點開「特殊事件特能取得一圖流」就能查藍格記者採訪、白格優勝旗跟白格河川敷跑步的觸發條件與能力門檻。</li>
-          <li>最下面還有「特能效果查詢字典」，不知道某個特能有什麼實際數值效果時，直接點開按分類或用下拉選單切換等級就能查。</li>
+          <li>點開「特殊事件特能取得一圖流」可查藍格甲子園採訪、白格優勝旗與河川敷跑步的取得條件，裡面的特能按鈕同樣可以點擊連動。</li>
+          <li>最下方「特能效果查詢字典」可依分類查詢各特能的實際數值效果，階梯特能可用下拉選單切換等級。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>「特殊イベント特能一覧」を開くと、青マス取材・白マス優勝旗・白マス河川敷の発生条件や能力条件を確認できます。</li>
-          <li>一番下の「特殊能力効果辞書」を開くと、各特能の具体的な効果数値をカテゴリ別や段階プルダウンですぐ調べられます。</li>
+          <li>「特殊イベント特能一覧」で青マス甲子園取材・白マス優勝旗・河川敷の条件を確認でき、特能ボタンもタップで連動します。</li>
+          <li>一番下の「特殊能力効果辞書」で各特能の具体的な効果数値を調べられ、段階式はプルダウンで等級切替が可能です。</li>
         </ul>
       </div>
     </div>
@@ -1114,113 +1214,30 @@
         <button class="tab-btn" id="tab-fielder" onclick="switchTab('fielder')">野手 ／ 野手</button>
         <button class="tab-btn" id="tab-other" onclick="switchTab('other')">其他 ／ その他</button>
       </div>
+      <div class="stats-bar" id="acquired-stats-bar"></div>
       <span class="sort-hint">按難度星數排序 ／ ★難易度順</span>
     </div>
     <div id="overview-content"></div>
   </div>
 
   <div class="section-box">
-    <h2 class="camp-header">合宿訓練牌 ／ 合宿練習カード</h2>
+    <div class="camp-header-bar">
+      <h2 class="camp-header" style="margin:0; padding:0; border:none;">合宿訓練牌 ／ 合宿練習カード</h2>
+      <div class="camp-filter-group">
+        <button class="camp-filter-btn active" id="cfilter-all" onclick="setCampFilter('all')">全部顯示 ／ すべて表示</button>
+        <button class="camp-filter-btn" id="cfilter-candidate" onclick="setCampFilter('candidate')">只看「帶入」 ／ 「持ち込み」のみ</button>
+        <button class="camp-filter-btn" id="cfilter-active" onclick="setCampFilter('active')">隱藏已學滿＆不帶 ／ 完了・見送り非表示</button>
+      </div>
+    </div>
     <div id="camp-content"></div>
   </div>
 </div>
   <details class="guide-box">
     <summary class="guide-summary">
       <span class="guide-arrow">▶</span>
-      <span>🎯 特殊事件特能取得一圖流（藍格記者採訪／白格優勝旗／白格河川敷跑步） ／ 特殊イベント特能一覧（青マス取材・白マス優勝旗・白マス河川敷）（クリックで開閉）</span>
+      <span>🎯 特殊事件特能取得一圖流（藍格甲子園採訪／白格優勝旗／白格河川敷跑步） ／ 特殊イベント特能一覧（青マス甲子園取材・白マス優勝旗・白マス河川敷）（クリックで開閉）</span>
     </summary>
-    <div class="event-grid">
-      <!-- 1. 記者採訪 -->
-      <div class="event-col ev-interview">
-        <div class="event-col-title">📺 藍格記者採訪 ／ 甲子園出場インタビュー（青マス）</div>
-        <div class="event-cond">
-          <b>發生條件</b>：已確定甲子園出場，且於 <b>7/21～30</b> 或 <b>2/1～10</b> 觸發（每位球員單次採訪<b>最多取得 1 個特能</b>）<br>
-          <span style="opacity:0.85;">発生条件：甲子園出場決定後、7/21～30 または 2/1～10 に発生（1選手につき最大1つ取得）</span>
-        </div>
-        <div class="event-sub">【打擊力】打撃力を鍛えたことが大きいです</div>
-        <ul class="event-list">
-          <li><b>ミートB以上(10%)</b>：アベレージヒッター</li>
-          <li><b>パワーB以上(10%)</b>：パワーヒッター、プルヒッター</li>
-          <li><b>ミートC以上 かつ パワーC以上(10%)</b>：広角打法</li>
-          <li><b>ミートC以上(10%)</b>：流し打ち、固め打ち、弾道+1</li>
-        </ul>
-        <div class="event-sub">【機動力】機動力を鍛えたことが大きいです</div>
-        <ul class="event-list">
-          <li><b>走力C以上(10%)</b>：走塁+1、盗塁+1、内野安打〇、ヘッドスライディング、プレッシャーラン、かく乱</li>
-          <li><b>「バント〇」取得済み(20%)</b>：バント職人</li>
-          <li><b>パワーE以下(5%)</b>：バント〇</li>
-        </ul>
-        <div class="event-sub">【守備力】守備力を鍛えたことが大きいです</div>
-        <ul class="event-list">
-          <li><b>肩力B以上(10%)</b>：レーザービーム</li>
-          <li><b>守備力B以上(10%)</b>：守備職人</li>
-          <li><b>捕球C以上(10%)</b>：守備職人</li>
-          <li><b>守備力C以上(10%)</b>：送球+1</li>
-          <li><b>肩力C以上(10%)</b>：送球+1</li>
-          <li><b>守備力E以上・捕手のみ(10%)</b>：ホーム死守</li>
-        </ul>
-        <div class="event-sub">【投手力】投手力を鍛えたことが大きいです</div>
-        <ul class="event-list">
-          <li><b>球速150km/h以上(10%)</b>：ジャイロボール、重い球</li>
-          <li><b>球速140km/h以上(10%)</b>：ノビ+1、球持ち〇</li>
-          <li><b>コントロールC以上(10%)</b>：低め〇</li>
-          <li><b>コントロールE以下(10%)</b>：逃げ球</li>
-          <li><b>スタミナC以上(10%)</b>：尻上がり</li>
-          <li><b>総変化量4以上(10%)</b>：キレ〇</li>
-          <li><b>変化球3球種以上所持(10%)</b>：リリース〇</li>
-        </ul>
-      </div>
-
-      <!-- 2. 白格優勝旗 -->
-      <div class="event-col ev-flag">
-        <div class="event-col-title">🚩 白格優勝旗 ／ 輝く優勝旗（白マス）</div>
-        <div class="event-cond">
-          <b>發生條件</b>：持有深紅（夏甲）或紫紺（春甲）優勝旗，依事件發生<b>當下所處的「育成方針」</b>自動判定（取得機率皆為 <b>10%</b>）<br>
-          <span style="opacity:0.85;">発生条件：深紅か紫紺の優勝旗を所持し、発生時の「育成方針」に応じて自動判定（確率はいずれも10%）</span>
-        </div>
-        <div class="event-sub">【平衡重視型】バランス重視タイプ</div>
-        <ul class="event-list">
-          <li><b>投手(10%)</b>：対ピンチ+1、対左打者+1、低め〇、リリース〇</li>
-          <li><b>野手(10%)</b>：チャンス+1、対左投手+1、守備職人、バント+1</li>
-        </ul>
-        <div class="event-sub">【打擊力重視型】打撃力重視タイプ</div>
-        <ul class="event-list">
-          <li><b>特能(10%)</b>：流し打ち、粘り打ち、固め打ち、逆境〇、対変化球〇、対ストレート〇、カット打ち、決勝打</li>
-        </ul>
-        <div class="event-sub">【機動力重視型】機動力重視タイプ</div>
-        <ul class="event-list">
-          <li><b>特能(10%)</b>：盗塁+1、走塁+1、内野安打〇、バント+1、ヘッドスライディング、ホーム突入、プレッシャーラン、かく乱</li>
-        </ul>
-        <div class="event-sub">【守備・投手力重視型】守備・投手力重視タイプ</div>
-        <ul class="event-list">
-          <li><b>投手(10%)</b>：打球反応〇、安全圏◯、火消し、ストライク先行</li>
-          <li><b>野手(10%)</b>：送球+1、ブロッキング（捕手のみ）、高速チャージ（一・三塁手のみ）、レーザービーム（外野手のみ）</li>
-        </ul>
-      </div>
-
-      <!-- 3. 白格河川敷跑步 -->
-      <div class="event-col ev-river">
-        <div class="event-col-title">🏃 白格河川敷跑步 ／ 河川敷で走り込み（白マス）</div>
-        <div class="event-cond">
-          <b>觸發條件</b>：選擇「<b>繼續練習（練習を続ける）</b>」且<b>未受傷</b>，觸發「<b>有所領悟（何かをひらめいたとき）</b>」時隨機取得任一特能（受傷率：体力3以上 10% ／ 2 為 30% ／ 1 為 50%）<br>
-          <span style="opacity:0.85;">発生条件：「練習を続ける」を選択しケガせず「何かをひらめいたとき」にランダムで1つ取得（ケガ率：体力3以上10% / 2は30% / 1は50%）</span>
-        </div>
-        <div class="event-sub">【投手特能 ／ 投手】</div>
-        <ul class="event-list">
-          <li>尻上がり</li>
-          <li>緊急登板〇</li>
-          <li>回またぎ〇</li>
-          <li>根性〇</li>
-        </ul>
-        <div class="event-sub">【野手特能 ／ 野手】</div>
-        <ul class="event-list">
-          <li>走塁+1</li>
-          <li>内野安打〇</li>
-          <li>ホーム突入</li>
-          <li>逆境〇</li>
-        </ul>
-      </div>
-    </div>
+    <div class="event-grid" id="event-content"></div>
   </details>
   <details class="guide-box">
     <summary class="guide-summary">
@@ -1899,7 +1916,7 @@ const MVP_GOLD_SKILLS = new Set([
 ]);
 
 const TAG_LABEL_MAP = {
-  "記者採訪": "藍格記者採訪 / 青マス取材",
+  "記者採訪": "藍格甲子園採訪 / 青マス取材",
   "白格優勝旗": "白格優勝旗 / 白マス優勝旗",
   "白格河川敷跑步": "白格河川敷跑步 / 白マス河川敷",
   "合宿無": "合宿無 / 合宿なし",
@@ -2721,7 +2738,7 @@ function renderOverview() {
           </div>
           ${gradeBtns}
           <button class="gold-btn${goldActive}" onclick="toggleGold('${item.id}')">${item.gold}</button>
-          <button class="reserve-btn${resActive}" onclick="toggleReserve('${item.id}')">預定/予定</button>
+          <button class="reserve-btn${resActive}" onclick="toggleReserve('${item.id}')">保留 / 温存</button>
           ${renderMatchCondition(item.id, true)}
         </div>
       `;
@@ -2762,7 +2779,7 @@ function renderOverview() {
           <div class="card-top">${topBtns}</div>
           <div class="card-bottom">
             ${renderTags(item.id, item.gold)}
-            <button class="reserve-btn${resAct}" onclick="toggleReserve('${item.id}')">預定/予定</button>
+            <button class="reserve-btn${resAct}" onclick="toggleReserve('${item.id}')">保留 / 温存</button>
           </div>
           ${renderMatchCondition(item.id, false)}
         </div>
@@ -2787,7 +2804,7 @@ function findNormalIdByCampName(name) {
   return { id: name, isGoldCard: false };
 }
 
-// 判斷合宿牌中的單一特能是否「尚未習得」（紅色相衝與紫色預定未取得皆算未習得）
+// 判斷合宿牌中的單一特能是否「尚未習得」（紅色相衝與紫色保留未取得皆算未習得）
 function isCampSkillUnacquired(raw) {
   const parsed = parseCampSkill(raw);
   if (parsed.isTiered) {
@@ -2865,13 +2882,17 @@ function renderCamp() {
       const cStatus = state.campStatus[card.name];
       const allSkills = Object.values(card.stars).flat();
       const isAllResolved = allSkills.length > 0 && allSkills.every(raw => isCampSkillResolved(raw));
+      // 套用合宿篩選模式
+      if (currentCampFilter === "candidate" && cStatus !== "candidate") return;
+      if (currentCampFilter === "active" && (isAllResolved || cStatus === "excluded")) return;
+
 
       let cardCls = "camp-card";
       if (isAllResolved) cardCls += " is-all-done";
       else if (cStatus === "excluded") cardCls += " is-excluded";
       else if (cStatus === "candidate") cardCls += " is-candidate";
 
-      // 計算整張牌尚未習得的特能總數（紅色相衝與紫色預定未取得亦計入）
+      // 計算整張牌尚未習得的特能總數（紅色相衝與紫色保留未取得亦計入）
       let unacqTotal = 0;
       Object.values(card.stars).forEach(skillList => {
         unacqTotal += skillList.filter(raw => isCampSkillUnacquired(raw)).length;
@@ -2940,8 +2961,8 @@ function renderCamp() {
         <div class="camp-card-footer">
           <div class="camp-unacquired-stats">${statsHtml}</div>
           <div class="camp-footer-btns">
-            <button class="camp-action-btn cand-btn${candActive}" onclick="toggleCampStatus('${safeCardName}', 'candidate')">備選 / 候補</button>
-            <button class="camp-action-btn excl-btn${exclActive}" onclick="toggleCampStatus('${safeCardName}', 'excluded')">排除 / 除外</button>
+         <button class="camp-action-btn cand-btn${candActive}" onclick="toggleCampStatus('${safeCardName}', 'candidate')">帶入 / 持ち込み</button>
+         <button class="camp-action-btn excl-btn${exclActive}" onclick="toggleCampStatus('${safeCardName}', 'excluded')">不帶 / 見送り</button>
           </div>
         </div>
       `;
@@ -2954,10 +2975,277 @@ function renderCamp() {
   container.innerHTML = html;
 }
 
+// ===== 特殊事件特能取得資料 =====
+const EVENT_DATA = [
+  {
+    cls: "ev-interview",
+    title: "📺 藍格記者採訪 ／ 甲子園出場インタビュー（青マス）",
+    cond: "<b>發生條件</b>：已確定甲子園出場，且於 <b>7/21～30</b> 或 <b>2/1～10</b> 觸發（每位球員單次採訪<b>最多取得 1 個特能</b>）<br><span style=\"opacity:0.85;\">発生条件：甲子園出場決定後、7/21～30 または 2/1～10 に発生（1選手につき最大1つ取得）</span>",
+    sections: [
+      {
+        sub: "【打擊力】打撃力を鍛えたことが大きいです",
+        groups: [
+          { label: "ミートB以上 (10%)", skills: ["アベレージヒッター"] },
+          { label: "パワーB以上 (10%)", skills: ["パワーヒッター", "プルヒッター"] },
+          { label: "ミートC以上 かつ パワーC以上 (10%)", skills: ["広角打法"] },
+          { label: "ミートC以上 (10%)", skills: ["流し打ち", "固め打ち"], notes: ["弾道+1"] }
+        ]
+      },
+      {
+        sub: "【機動力】機動力を鍛えたことが大きいです",
+        groups: [
+          { label: "走力C以上 (10%)", skills: ["走塁+1", "盗塁+1", "内野安打〇", "ヘッドスライディング", "プレッシャーラン", "かく乱"] },
+          { label: "「バント〇」取得済み (20%)", skills: ["バント職人"] },
+          { label: "パワーE以下 (5%)", skills: ["バント〇"] }
+        ]
+      },
+      {
+        sub: "【守備力】守備力を鍛えたことが大きいです",
+        groups: [
+          { label: "肩力B以上 (10%)", skills: ["レーザービーム"] },
+          { label: "守備力B以上 (10%)", skills: ["守備職人"] },
+          { label: "捕球C以上 (10%)", skills: ["守備職人"] },
+          { label: "守備力C以上 (10%)", skills: ["送球+1"] },
+          { label: "肩力C以上 (10%)", skills: ["送球+1"] },
+          { label: "守備力E以上・捕手のみ (10%)", skills: ["ホーム死守"] }
+        ]
+      },
+      {
+        sub: "【投手力】投手力を鍛えたことが大きいです",
+        groups: [
+          { label: "球速150km/h以上 (10%)", skills: ["ジャイロボール", "重い球"] },
+          { label: "球速140km/h以上 (10%)", skills: ["ノビ+1", "球持ち〇"] },
+          { label: "コントロールC以上 (10%)", skills: ["低め〇"] },
+          { label: "コントロールE以下 (10%)", skills: ["逃げ球"] },
+          { label: "スタミナC以上 (10%)", skills: ["尻上がり"] },
+          { label: "総変化量4以上 (10%)", skills: ["キレ〇"] },
+          { label: "変化球3球種以上所持 (10%)", skills: ["リリース〇"] }
+        ]
+      }
+    ]
+  },
+  {
+    cls: "ev-flag",
+    title: "🚩 白格優勝旗 ／ 輝く優勝旗（白マス）",
+    cond: "<b>發生條件</b>：持有深紅（夏甲）或紫紺（春甲）優勝旗，依事件發生<b>當下所處的「育成方針」</b>自動判定（取得機率皆為 <b>10%</b>）<br><span style=\"opacity:0.85;\">発生条件：深紅か紫紺の優勝旗を所持し、発生時の「育成方針」に応じて自動判定（確率はいずれも10%）</span>",
+    sections: [
+      {
+        sub: "【平衡重視型】バランス重視タイプ",
+        groups: [
+          { label: "投手 (10%)", skills: ["対ピンチ+1", "対左打者+1", "低め〇", "リリース〇"] },
+          { label: "野手 (10%)", skills: ["チャンス+1", "対左投手+1", "守備職人", "バント+1"] }
+        ]
+      },
+      {
+        sub: "【打擊力重視型】打撃力重視タイプ",
+        groups: [
+          { label: "特能 (10%)", skills: ["流し打ち", "粘り打ち", "固め打ち", "逆境〇", "対変化球〇", "対ストレート〇", "カット打ち", "決勝打"] }
+        ]
+      },
+      {
+        sub: "【機動力重視型】機動力重視タイプ",
+        groups: [
+          { label: "特能 (10%)", skills: ["盗塁+1", "走塁+1", "内野安打〇", "バント+1", "ヘッドスライディング", "ホーム突入", "プレッシャーラン", "かく乱"] }
+        ]
+      },
+      {
+        sub: "【守備・投手力重視型】守備・投手力重視タイプ",
+        groups: [
+          { label: "投手 (10%)", skills: ["打球反応〇", "安全圏◯", "火消し", "ストライク先行"] },
+          { label: "野手共通 (10%)", skills: ["送球+1"] },
+          { label: "野手・捕手のみ (10%)", skills: ["ブロッキング"] },
+          { label: "野手・一・三塁手のみ (10%)", skills: ["高速チャージ"] },
+          { label: "野手・外野手のみ (10%)", skills: ["レーザービーム"] }
+        ]
+      }
+    ]
+  },
+  {
+    cls: "ev-river",
+    title: "🏃 白格河川敷跑步 ／ 河川敷で走り込み（白マス）",
+    cond: "<b>觸發條件</b>：選擇「<b>繼續練習（練習を続ける）</b>」且<b>未受傷</b>，觸發「<b>有所領悟（何かをひらめいたとき）</b>」時隨機取得任一特能（受傷率：体力3以上 10% ／ 2 為 30% ／ 1 為 50%）<br><span style=\"opacity:0.85;\">発生条件：「練習を続ける」を選択しケガせず「何かをひらめいたとき」にランダムで1つ取得（ケガ率：体力3以上10% / 2は30% / 1は50%）</span>",
+    sections: [
+      {
+        sub: "【投手特能 ／ 投手】",
+        groups: [
+          { label: "", skills: ["尻上がり", "緊急登板〇", "回またぎ〇", "根性〇"] }
+        ]
+      },
+      {
+        sub: "【野手特能 ／ 野手】",
+        groups: [
+          { label: "", skills: ["走塁+1", "内野安打〇", "ホーム突入", "逆境〇"] }
+        ]
+      }
+    ]
+  }
+];
+
+function renderCampSkillBtn(raw) {
+  const parsed = parseCampSkill(raw);
+  let pillCls = "camp-pill";
+  let label = raw;
+
+  if (parsed.isTiered) {
+    const id = parsed.baseId;
+    const gIdx = state.grades[id] ?? 0;
+    const acq = state.acquired[id];
+    const res = !!state.reserved[id];
+    label = `${raw}(${GRADES[gIdx]})`;
+    if (acq === "gold" || gIdx === 6) pillCls += " is-blue";
+    else if (res) pillCls += " is-reserved";
+  } else {
+    const mapped = findNormalIdByCampName(raw);
+    const acq = state.acquired[mapped.id];
+    const res = !!state.reserved[mapped.id];
+    const conf = hasConflict(mapped.id);
+
+    if (mapped.isGoldCard) {
+      if (acq === "gold") pillCls += " is-blue";
+      else if (res) pillCls += " is-reserved";
+    } else {
+      if (acq === "gold" || acq === "blue") pillCls += " is-blue";
+      else if (conf) pillCls += " is-conflict";
+      else if (res) pillCls += " is-reserved";
+    }
+  }
+
+  const safeRaw = raw.replace(/'/g, "\\'");
+  return `<button class="${pillCls}" onclick="handleCampClick('${safeRaw}')">${label}</button>`;
+}
+
+function renderEvents() {
+  const container = document.getElementById("event-content");
+  if (!container) return;
+
+  let html = "";
+  EVENT_DATA.forEach(ev => {
+    html += `<div class="event-col ${ev.cls}">`;
+    html += `<div class="event-col-title">${ev.title}</div>`;
+    html += `<div class="event-cond">${ev.cond}</div>`;
+
+    ev.sections.forEach(sec => {
+      html += `<div class="event-sub">${sec.sub}</div>`;
+      sec.groups.forEach(grp => {
+        html += `<div class="event-cond-group">`;
+        if (grp.label) {
+          html += `<div class="event-cond-label">${grp.label}</div>`;
+        }
+        html += `<div class="event-btn-wrap">`;
+        (grp.skills || []).forEach(raw => {
+          html += renderCampSkillBtn(raw);
+        });
+        (grp.notes || []).forEach(note => {
+          html += `<span class="event-note-badge">${note}</span>`;
+        });
+        html += `</div></div>`;
+      });
+    });
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+// ===== 已取得特能統計計數器 =====
+function renderStats() {
+  const bar = document.getElementById("acquired-stats-bar");
+  if (!bar) return;
+
+  let blueCount = 0;
+  let goldCount = 0;
+
+  // 計算階梯式特能（等級 > G 算藍特，金特算金特）
+  if (typeof TIERED_DATA !== "undefined") {
+    Object.values(TIERED_DATA).flat().forEach(item => {
+      if (state.acquired[item.id] === "gold") {
+        goldCount++;
+      } else if ((state.grades[item.id] ?? 0) > 0) {
+        blueCount++;
+      }
+    });
+  }
+
+  // 計算普通特能與獨立金特
+  if (typeof NORMAL_DATA !== "undefined") {
+    Object.values(NORMAL_DATA).forEach(tabObj => {
+      Object.values(tabObj).flat().forEach(item => {
+        const acq = state.acquired[item.id];
+        if (acq === "gold") goldCount++;
+        else if (acq === "blue") blueCount++;
+      });
+    });
+  }
+
+  const totalCount = blueCount + goldCount;
+  bar.innerHTML = `
+    <span>📊 已習得統計 ／ 習得数：</span>
+    <span class="stat-pill s-blue">藍特 / 青特：${blueCount} 個</span>
+    <span class="stat-pill s-gold">金特 / 金特：${goldCount} 個</span>
+    <span class="stat-pill s-total">總計 / 合計：${totalCount} 個</span>
+  `;
+}
+
+// ===== 合宿訓練牌篩選邏輯 =====
+let currentCampFilter = "all";
+
+function setCampFilter(mode) {
+  currentCampFilter = mode;
+  ["all", "candidate", "active"].forEach(m => {
+    const btn = document.getElementById("cfilter-" + m);
+    if (btn) btn.classList.toggle("active", mode === m);
+  });
+  renderCamp();
+}
+
+// ===== 進度匯出／匯入（備份代碼） =====
+function exportProgress() {
+  try {
+    const rawJson = JSON.stringify(state);
+    const code = btoa(unescape(encodeURIComponent(rawJson)));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => {
+        alert("✅ 備份代碼已複製到剪貼簿！\n請妥善保存此代碼，可貼到其他裝置匯入還原。\n\nバックアップコードをクリップボードにコピーしました！");
+      }).catch(() => {
+        prompt("請全選複製以下備份代碼 ／ 以下のコードをコピーしてください：", code);
+      });
+    } else {
+      prompt("請全選複製以下備份代碼 ／ 以下のコードをコピーしてください：", code);
+    }
+  } catch (e) {
+    alert("匯出失敗 ／ エクスポートに失敗しました");
+  }
+}
+
+function importProgress() {
+  const code = prompt("請貼上先前匯出的備份代碼 ／ バックアップコードを貼り付けてください：");
+  if (!code || !code.trim()) return;
+  try {
+    const jsonStr = decodeURIComponent(escape(atob(code.trim())));
+    const parsed = JSON.parse(jsonStr);
+    if (parsed && typeof parsed === "object") {
+      state.grades = parsed.grades || {};
+      state.acquired = parsed.acquired || {};
+      state.reserved = parsed.reserved || {};
+      state.campStatus = parsed.campStatus || {};
+      if (typeof saveState === "function") saveState();
+      render();
+      alert("✅ 進度已成功匯入還原！\nデータの読み込みが完了しました！");
+    } else {
+      throw new Error("Invalid format");
+    }
+  } catch (e) {
+    alert("❌ 備份代碼格式錯誤，請確認是否完整複製。\nコードの形式が正しくありません。");
+  }
+}
+
 function render() {
+  renderStats();
   renderConflictReference();
   renderOverview();
   renderCamp();
+  renderEvents();
 }
 
 render();
