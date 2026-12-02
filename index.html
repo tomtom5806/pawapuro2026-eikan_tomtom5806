@@ -1278,13 +1278,13 @@
       <div class="guide-col">
         <div class="guide-col-title">① 全特能一圖流 ／ 全特能一覧</div>
         <ul class="guide-list">
-          <li>學到就點<span class="guide-key gk-blue">藍特</span>或<span class="guide-key gk-gold">金特</span>（階梯點到<span class="guide-key gk-blue">A</span>即算藍特），右上自動統計總數。</li>
+          <li>學到就點<span class="guide-key gk-blue">藍特</span>或<span class="guide-key gk-gold">金特</span>（階梯點到<span class="guide-key gk-blue">A</span>即算藍特），右上自動統計總數，並可切換<span class="guide-key gk-backup">顯示全部</span><span class="guide-key gk-backup">已習得</span><span class="guide-key gk-backup">未習得</span>（自動排除相衝）。</li>
           <li>留給書本或事件學 ➔ 點右下<span class="guide-key gk-purple">保留 / 温存</span>防誤學。</li>
-          <li>亮<span class="guide-key gk-conflict">紅底</span>＝會覆蓋已學相衝特能；卡片最下方附比賽條件與取得管道標籤。</li>
+          <li>亮<span class="guide-key gk-conflict">紅底</span>＝會覆蓋已學相衝特能；卡片下方附比賽條件與取得管道標籤。</li>
           <li>右上<span class="guide-key gk-backup">匯出</span><span class="guide-key gk-backup">匯入</span>可跨裝置備份，點<span class="guide-key gk-reset">重置紀錄</span>清空。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>習得したら<span class="guide-key gk-blue">青特</span>・<span class="guide-key gk-gold">金特</span>をタップ（段階式は<span class="guide-key gk-blue">A</span>で青特集計）。</li>
+          <li>習得したら<span class="guide-key gk-blue">青特</span>・<span class="guide-key gk-gold">金特</span>をタップ（段階式は<span class="guide-key gk-blue">A</span>で青特集計）。右上で<span class="guide-key gk-backup">すべて表示</span><span class="guide-key gk-backup">習得済</span><span class="guide-key gk-backup">未習得</span>（競合除外）の切替が可能。</li>
           <li>本・イベントで取る予定 ➔ 右下の<span class="guide-key gk-purple">保留 / 温存</span>をタップ。</li>
           <li><span class="guide-key gk-conflict">赤背景</span>＝習得で既存特能を上書き。試合条件・取得タグはカード下部に記載。</li>
           <li>右上の<span class="guide-key gk-backup">出力</span><span class="guide-key gk-backup">読込</span>でデータ移行、<span class="guide-key gk-reset">記録リセット</span>で初期化。</li>
@@ -1295,12 +1295,12 @@
       <div class="guide-col">
         <div class="guide-col-title">② 合宿訓練牌 ／ 合宿カード</div>
         <ul class="guide-list">
-          <li>直接點牌內特能，上下區塊即時同步亮燈。</li>
+          <li>直接點牌內特能，上下區塊即時同步亮燈（階梯點亮金特會顯示<span class="guide-key gk-blue">(金)</span>）。</li>
           <li>左下自動統計「未習得」數量（含<span class="guide-key gk-conflict">相衝</span>與<span class="guide-key gk-purple">保留</span>）。</li>
           <li>要帶進合宿按<span class="guide-key gk-cand">帶入</span>，不帶按<span class="guide-key gk-excl">不帶</span>；全學滿自動蓋上<span class="guide-key gk-done">✓ 已學滿</span>印章，標題旁可一鍵篩選。</li>
         </ul>
         <ul class="guide-list jp-list">
-          <li>カード内の特能をタップすると上下の一覧も即連動。</li>
+          <li>カード内の特能をタップすると上下の一覧も即連動（段階式金特は<span class="guide-key gk-blue">(金)</span>表示）。</li>
           <li>左下に「未習得」数を自動集計（<span class="guide-key gk-conflict">競合</span>・<span class="guide-key gk-purple">温存</span>も未習得扱い）。</li>
           <li>持ち込むなら<span class="guide-key gk-cand">持ち込み</span>、見送るなら<span class="guide-key gk-excl">見送り</span>。全習得で<span class="guide-key gk-done">✓ 完了</span>印が付き、上部で絞り込み可能。</li>
         </ul>
@@ -1330,7 +1330,11 @@
         <button class="tab-btn" id="tab-other" onclick="switchTab('other')">其他 ／ その他</button>
       </div>
       <div class="stats-bar" id="acquired-stats-bar"></div>
-      <span class="sort-hint">按難度星數排序 ／ ★難易度順</span>
+      <div class="camp-filter-group">
+        <button class="camp-filter-btn active" id="ofilter-all" onclick="setOverviewFilter('all')">顯示全部 ／ すべて表示</button>
+        <button class="camp-filter-btn" id="ofilter-acquired" onclick="setOverviewFilter('acquired')">已習得 ／ 習得済</button>
+        <button class="camp-filter-btn" id="ofilter-unacquired" onclick="setOverviewFilter('unacquired')">未習得 ／ 未習得</button>
+      </div>
     </div>
     <div id="overview-content"></div>
   </div>
@@ -2888,6 +2892,17 @@ function renderMatchCondition(id, isTiered) {
   `;
 }
 
+let currentOverviewFilter = "all";
+
+function setOverviewFilter(mode) {
+  currentOverviewFilter = mode;
+  ["all", "acquired", "unacquired"].forEach(m => {
+    const btn = document.getElementById("ofilter-" + m);
+    if (btn) btn.classList.toggle("active", mode === m);
+  });
+  renderOverview();
+}
+
 function renderOverview() {
   ["pitcher", "fielder", "other"].forEach(t => {
     const btn = document.getElementById("tab-" + t);
@@ -2897,52 +2912,70 @@ function renderOverview() {
   const container = document.getElementById("overview-content");
   let html = "";
 
-  // 階梯特能區
+  // 階梯特能區（點亮金特或等級達 A [索引6] 才算已習得；未亮、保留、G~B 算未習得）
   if (state.tab === "pitcher" || state.tab === "fielder") {
-    html += `<div class="sub-title">階梯式特能（預設 G，達 A 或點亮金特即達成） ／ 段階式特能（初期G、A到達または金特で達成）</div>`;
-    html += `<div class="tiered-list">`;
-    TIERED_DATA[state.tab].forEach(item => {
-      const gIdx = state.grades[item.id] ?? 0;
-      const acq = state.acquired[item.id];
-      const res = !!state.reserved[item.id];
-      let rowCls = "tiered-row";
-      if (acq === "gold") rowCls += " is-gold";
-      else if (gIdx === 6) rowCls += " is-blue";
-      else if (res) rowCls += " is-reserved";
-
-      let gradeBtns = `<div class="grade-grid">`;
-      GRADES.forEach((g, idx) => {
-        const lit = acq !== "gold" && idx <= gIdx ? " lit" : "";
-        gradeBtns += `<button class="grade-btn${lit}" onclick="setGrade('${item.id}', ${idx})">${g}</button>`;
-      });
-      gradeBtns += `</div>`;
-
-      const goldActive = acq === "gold" ? " active" : "";
-      const resActive = res ? " active" : "";
-
-      html += `
-        <div class="${rowCls}">
-          <div class="skill-name-wrap">
-            <span>${item.name}</span>
-            ${renderTags(item.name, item.gold)}
-          </div>
-          ${gradeBtns}
-          <button class="gold-btn${goldActive}" onclick="toggleGold('${item.id}')">${item.gold}</button>
-          <button class="reserve-btn${resActive}" onclick="toggleReserve('${item.id}')">保留 / 温存</button>
-          ${renderMatchCondition(item.id, true)}
-        </div>
-      `;
+    const filteredTiered = TIERED_DATA[state.tab].filter(item => {
+      const isDone = isAcquiredAny(item.id);
+      if (currentOverviewFilter === "acquired") return isDone;
+      if (currentOverviewFilter === "unacquired") return !isDone && !hasConflict(item.id);
+      return true;
     });
-    html += `</div>`;
+
+    if (filteredTiered.length > 0) {
+      html += `<div class="sub-title">階梯式特能（預設 G，達 A 或點亮金特即達成） ／ 段階式特能（初期G、A到達または金特で達成）</div>`;
+      html += `<div class="tiered-list">`;
+      filteredTiered.forEach(item => {
+        const gIdx = state.grades[item.id] ?? 0;
+        const acq = state.acquired[item.id];
+        const res = !!state.reserved[item.id];
+        let rowCls = "tiered-row";
+        if (acq === "gold") rowCls += " is-gold";
+        else if (gIdx === 6) rowCls += " is-blue";
+        else if (res) rowCls += " is-reserved";
+
+        let gradeBtns = `<div class="grade-grid">`;
+        GRADES.forEach((g, idx) => {
+          const lit = acq !== "gold" && idx <= gIdx ? " lit" : "";
+          gradeBtns += `<button class="grade-btn${lit}" onclick="setGrade('${item.id}', ${idx})">${g}</button>`;
+        });
+        gradeBtns += `</div>`;
+
+        const goldActive = acq === "gold" ? " active" : "";
+        const resActive = res ? " active" : "";
+
+        html += `
+          <div class="${rowCls}">
+            <div class="skill-name-wrap">
+              <span>${item.name}</span>
+              ${renderTags(item.name, item.gold)}
+            </div>
+            ${gradeBtns}
+            <button class="gold-btn${goldActive}" onclick="toggleGold('${item.id}')">${item.gold}</button>
+            <button class="reserve-btn${resActive}" onclick="toggleReserve('${item.id}')">保留 / 温存</button>
+            ${renderMatchCondition(item.id, true)}
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
   }
 
-// 普通特能區
+  // 普通特能區（藍特 blue/blue2 或金特 gold 算已習得；未亮、紫色保留算未習得，排除紅色相衝）
   const normalGroups = NORMAL_DATA[state.tab];
   Object.keys(normalGroups).forEach(starLabel => {
+    const filteredCards = normalGroups[starLabel].filter(item => {
+      const isDone = isAcquiredAny(item.id);
+      if (currentOverviewFilter === "acquired") return isDone;
+      if (currentOverviewFilter === "unacquired") return !isDone && !hasConflict(item.id);
+      return true;
+    });
+
+    if (filteredCards.length === 0) return;
+
     html += `<div class="star-group">`;
     html += `<div class="sub-title">${starLabel}</div>`;
     html += `<div class="card-grid">`;
-    normalGroups[starLabel].forEach(item => {
+    filteredCards.forEach(item => {
       const acq = state.acquired[item.id];
       const res = !!state.reserved[item.id];
       const conf = hasConflict(item.id);
@@ -2982,6 +3015,10 @@ function renderOverview() {
     });
     html += `</div></div>`;
   });
+
+  if (html === "") {
+    html = `<div style="text-align:center; padding:28px 12px; color:#94a3b8; font-size:0.95rem;">目前篩選條件下沒有符合的特能 ／ 該当する特殊能力はありません</div>`;
+  }
 
   container.innerHTML = html;
 }
