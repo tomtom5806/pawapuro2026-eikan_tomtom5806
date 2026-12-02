@@ -3131,7 +3131,8 @@ function renderCamp() {
             const gIdx = state.grades[id] ?? 0;
             const acq = state.acquired[id];
             const res = !!state.reserved[id];
-            label = `${raw}(${GRADES[gIdx]})`;
+            const gradeText = acq === "gold" ? "金" : GRADES[gIdx];
+            label = `${raw}(${gradeText})`;
             if (acq === "gold" || gIdx === 6) pillCls += " is-blue";
             else if (res) pillCls += " is-reserved";
           } else {
@@ -3410,7 +3411,8 @@ function renderCampSkillBtn(raw) {
     const gIdx = state.grades[id] ?? 0;
     const acq = state.acquired[id];
     const res = !!state.reserved[id];
-    label = `${raw}(${GRADES[gIdx]})`;
+    const gradeText = acq === "gold" ? "金" : GRADES[gIdx];
+    label = `${raw}(${gradeText})`;
     if (acq === "gold" || gIdx === 6) pillCls += " is-blue";
     else if (res) pillCls += " is-reserved";
   } else {
